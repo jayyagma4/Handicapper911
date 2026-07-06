@@ -1,18 +1,18 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Member Portal - INSPIN')</title>
+    <title>@yield('title', 'Member Portal - Handicapper911')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/inspin Logo3.png') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg:    #0a0a0a;
-            --gold:  #FDB515;
+            --gold:  #DC2626;
             --side:  #111111;
             --card:  #161616;
             --inner: #1e1e1e;
@@ -66,7 +66,7 @@
         .sb-item:hover { color:#fff; background:rgba(255,255,255,.05); }
         .sb-item.active { color:var(--gold); }
         .sb-item.active .sb-icon { background:var(--gold); }
-        .sb-item.active .sb-icon svg { color:#000; stroke:#000; }
+        .sb-item.active .sb-icon svg { color:#fff; stroke:#000; }
         .sb-item:hover:not(.active) .sb-icon { background:rgba(255,255,255,.1); }
 
         .sb-icon {
@@ -79,7 +79,7 @@
 
         .sb-bottom { flex-shrink:0; padding:10px 8px; border-top:1px solid var(--bdr); }
         .sb-user-row { display:flex; align-items:center; gap:8px; padding:8px; border-radius:10px; background:rgba(255,255,255,.04); }
-        .sb-av { width:30px; height:30px; border-radius:8px; background:var(--gold); color:#000; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .sb-av { width:30px; height:30px; border-radius:8px; background:var(--gold); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
         .sb-uname { font-size:11px; font-weight:600; color:#fff; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .sb-upkg  { font-size:9px; color:var(--gold); font-weight:600; }
 
@@ -106,7 +106,7 @@
             background:rgba(255,255,255,.06); border:1px solid var(--bdr);
             border-radius:10px; padding:8px 14px; cursor:pointer;
         }
-        .sub-pav { width:42px; height:42px; border-radius:10px; background:var(--gold); color:#000; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .sub-pav { width:42px; height:42px; border-radius:10px; background:var(--gold); color:#fff; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
         .sub-pname { font-size:14px; font-weight:600; color:#fff; }
         .sub-ppkg  { font-size:12px; font-weight:600; color:var(--gold); }
         .sub-chevron { color:rgba(255,255,255,.3); margin-left:4px; }
@@ -133,7 +133,7 @@
         /* ── Badges ── */
         .bw  { background:rgba(0,209,91,.12); border:1px solid rgba(0,209,91,.2); color:#00D15B; }
         .bl  { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.2); color:#EF4444; }
-        .bp  { background:rgba(253,181,21,.12); border:1px solid rgba(253,181,21,.2); color:#FDB515; }
+        .bp  { background:rgba(220,38,38,.12); border:1px solid rgba(220,38,38,.2); color:#DC2626; }
         .bpend { background:rgba(110,110,110,.12); border:1px solid rgba(110,110,110,.2); color:#888; }
         .bact  { background:rgba(0,209,91,.12); border:1px solid rgba(0,209,91,.2); color:#00D15B; }
         .bstart{ background:rgba(92,125,235,.12); border:1px solid rgba(92,125,235,.2); color:#7B97F5; }
@@ -161,7 +161,14 @@
 
     {{-- ════ SIDEBAR ════ --}}
     <aside id="sidebar">
-        <div class="sb-logo"><a href="/subscriber/dashboard"><img src="{{ asset('images/inspin-logo.png') }}?v=2" alt="INSPIN"></a></div>
+        <div class="sb-logo">
+            <a href="/subscriber/dashboard" style="display:block;text-decoration:none;">
+                <div style="font-family:'Barlow Condensed','Inter',sans-serif;font-size:17px;font-weight:900;letter-spacing:.5px;line-height:1;color:#FFFFFF;">
+                    HANDICAPPER<span style="color:#DC2626;">911</span>
+                </div>
+                <div style="font-size:9px;color:#3a3a3a;letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin-top:2px;">Expert Picks</div>
+            </a>
+        </div>
         <div class="sb-divider"></div>
 
         @auth
@@ -222,7 +229,7 @@
 
         {{-- User card --}}
         <div class="sb-bottom">
-            <a href="/" style="display:block;font-size:10px;color:rgba(255,255,255,.2);margin-bottom:8px;padding:0 4px;" onmouseover="this.style.color='rgba(255,255,255,.5)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">← Back to INSPIN.com</a>
+            <a href="/" style="display:block;font-size:10px;color:rgba(255,255,255,.2);margin-bottom:8px;padding:0 4px;" onmouseover="this.style.color='rgba(255,255,255,.5)'" onmouseout="this.style.color='rgba(255,255,255,.2)'">← Back to Handicapper911.com</a>
             <div class="sb-user-row">
                 <div class="sb-av">{{ strtoupper(substr(auth()->user()->name,0,1)) }}</div>
                 <div style="min-width:0;flex:1;">
@@ -276,3 +283,4 @@ function doLogout(){
 @stack('scripts')
 </body>
 </html>
+

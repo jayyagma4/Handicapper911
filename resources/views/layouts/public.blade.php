@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -8,26 +8,26 @@
     <link rel="icon" type="image/png" href="{{ asset('images/inspin Logo3.png') }}">
     <link rel="shortcut icon" type="image/png" href="{{ asset('images/inspin Logo3.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/inspin Logo3.png') }}">
-    <meta name="description" content="@yield('meta', 'INSPIN - Expert sports betting analysis, daily picks, betting consensus, live odds, and trends for NFL, NBA, MLB, NHL.')">
+    <meta name="description" content="@yield('meta', 'Handicapper911 - Professional sports handicapping, expert picks, live odds, and betting analysis for NFL, NBA, MLB, NHL.')">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* ===== DESIGN TOKENS ===== */
         :root {
-            --black:       #171818;
-            --black-soft:  #212121;
-            --black-border:#2d2d2d;
+            --black:       #0a0a0a;
+            --black-soft:  #161616;
+            --black-border:#222222;
             --black-hover: #3a3a3a;
-            --gold:        #FDB515;
-            --gold-light:  #fdd060;
-            --gold-dark:   #e09c0d;
-            --gold-glow:   rgba(253,181,21,0.25);
-            --white:       #FFFCEE;
-            --surface:     #212121;
-            --surface-2:   #2d2d2d;
-            --text:        #FFFCEE;
+            --gold:        #DC2626;
+            --gold-light:  #f87171;
+            --gold-dark:   #b91c1c;
+            --gold-glow:   rgba(220,38,38,0.25);
+            --white:       #FFFFFF;
+            --surface:     #161616;
+            --surface-2:   #222222;
+            --text:        #FFFFFF;
             --text-muted:  #9a9a9a;
             --text-dim:    #6e6e6e;
         }
@@ -35,7 +35,7 @@
         /* ===== BASE ===== */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { overflow-x: hidden; }
-        body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #171818; color: #FFFCEE; line-height: 1.6; overflow-x: hidden; max-width: 100vw; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #FFFFFF; line-height: 1.6; overflow-x: hidden; max-width: 100vw; }
         a { color: var(--text); text-decoration: none; transition: color 0.15s; }
         a:hover { color: var(--gold); }
         img { max-width: 100%; }
@@ -44,10 +44,10 @@
 
         /* ===== HEADER AUTH (right side) ===== */
         .header-auth { display: flex; gap: 18px; align-items: center; flex-shrink: 0; }
-        .header-login { color: #FFFCEE; font-size: 13.5px; font-weight: 500; font-family: 'DM Sans', sans-serif; text-decoration: none; transition: color 0.15s; cursor: pointer; background: none; border: none; padding: 0; opacity: 0.75; }
-        .header-login:hover { color: #FFFCEE; opacity: 1; }
-        .header-signup { display: inline-block; padding: 8px 22px; border: 1px solid rgba(253,181,21,0.5); border-radius: 50px; color: #FDB515; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.18s, border-color 0.18s; white-space: nowrap; background: rgba(253,181,21,0.08); }
-        .header-signup:hover { background: rgba(253,181,21,0.16); border-color: #FDB515; color: #FDB515; }
+        .header-login { color: #FFFFFF; font-size: 13.5px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; transition: color 0.15s; cursor: pointer; background: none; border: none; padding: 0; opacity: 0.75; }
+        .header-login:hover { color: #FFFFFF; opacity: 1; }
+        .header-signup { display: inline-block; padding: 8px 22px; border: 1px solid rgba(220,38,38,0.5); border-radius: 50px; color: #DC2626; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.18s, border-color 0.18s; white-space: nowrap; background: rgba(220,38,38,0.08); }
+        .header-signup:hover { background: rgba(220,38,38,0.16); border-color: #DC2626; color: #DC2626; }
         .header-user-name { color: #a1a1aa; font-size: 13px; }
         .header-dash-link { color: #d4d4d8; font-size: 13px; font-weight: 600; text-decoration: none; transition: color .15s; }
         .header-dash-link:hover { color: var(--gold); }
@@ -64,8 +64,8 @@
         /* ===== NAV ===== */
         .nav { display: flex; gap: 0; list-style: none; flex-wrap: wrap; transform: none; visibility: visible; align-items: stretch; }
         .nav > li { display: flex; align-items: stretch; }
-        .nav a { display: flex; align-items: center; padding: 0 13px; color: #9a9a9a; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; text-transform: none; letter-spacing: 0.1px; transition: all 0.18s; border-bottom: 2px solid transparent; position: relative; height: 60px; }
-        .nav a:hover { color: #FFFCEE; }
+        .nav a { display: flex; align-items: center; padding: 0 13px; color: #9a9a9a; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0.1px; transition: all 0.18s; border-bottom: 2px solid transparent; position: relative; height: 60px; }
+        .nav a:hover { color: #FFFFFF; }
         .nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
         .nav a.active::after, .nav a:hover::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 60%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius: 2px; }
         .nav a.active::after { width: 80%; }
@@ -75,7 +75,7 @@
         .nav-dropdown-trigger { cursor: pointer; display: flex !important; align-items: center; gap: 5px; }
         .nav-dropdown-trigger .nav-caret { transition: transform .2s; flex-shrink: 0; opacity: .6; }
         .nav-dropdown-wrap.open .nav-caret { transform: rotate(180deg); opacity: 1; }
-        .nav-dropdown-wrap.open > .nav-dropdown-trigger { color: #FFFCEE; }
+        .nav-dropdown-wrap.open > .nav-dropdown-trigger { color: #FFFFFF; }
 
         .nav-dropdown {
             display: none; position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
@@ -85,7 +85,7 @@
         @keyframes ddFadeIn { from{opacity:0;transform:translateX(-50%) translateY(-6px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
 
         .nav-dropdown-inner {
-            background: #1a1a1a; border: 1px solid rgba(255,252,238,.1);
+            background: #111111; border: 1px solid rgba(255,252,238,.1);
             border-radius: 14px; padding: 8px; margin-top: 4px;
             box-shadow: 0 16px 48px rgba(0,0,0,.7), 0 0 0 1px rgba(255,252,238,.04);
         }
@@ -96,21 +96,21 @@
             color: #9a9a9a !important;
         }
         .nav-dropdown-item::after { display: none !important; }
-        .nav-dropdown-item:hover { background: rgba(255,252,238,.05) !important; color: #FFFCEE !important; }
+        .nav-dropdown-item:hover { background: rgba(255,252,238,.05) !important; color: #FFFFFF !important; }
         .ndi-icon { font-size: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(255,252,238,.05); border-radius: 8px; flex-shrink: 0; }
         .ndi-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-        .ndi-label { font-size: 13px; font-weight: 600; color: #FFFCEE; font-family: 'DM Sans', sans-serif; }
+        .ndi-label { font-size: 13px; font-weight: 600; color: #FFFFFF; font-family: 'Inter', sans-serif; }
         .ndi-sub { font-size: 11px; color: #6e6e6e; }
-        .ndi-badge { font-size: 9px; font-weight: 700; background: rgba(253,181,21,.12); color: #FDB515; border: 1px solid rgba(253,181,21,.25); padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+        .ndi-badge { font-size: 9px; font-weight: 700; background: rgba(220,38,38,.12); color: #DC2626; border: 1px solid rgba(220,38,38,.25); padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
         .ndi-badge-live { font-size: 9px; font-weight: 700; background: rgba(0,209,91,.12); color: #00D15B; border: 1px solid rgba(0,209,91,.3); padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
 
         /* ===== CONTAINER ===== */
         .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 
         /* ===== HERO ===== */
-        .hero { background: radial-gradient(ellipse at 50% -20%, #1c1917 0%, var(--black) 55%); padding: 80px 0 72px; text-align: center; position: relative; overflow: hidden; }
+        .hero { background: radial-gradient(ellipse at 50% -20%, #0d0d0d 0%, var(--black) 55%); padding: 80px 0 72px; text-align: center; position: relative; overflow: hidden; }
         .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f59e0b' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 1; }
-        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 20%, var(--gold) 40%, var(--gold-light) 50%, var(--gold) 60%, var(--gold-dark) 80%, transparent 100%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent 0%, rgba(185,28,28,.8) 20%, #DC2626 40%, #ef4444 50%, #DC2626 60%, rgba(185,28,28,.8) 80%, transparent 100%); }
         .hero h1 { font-size: 2.75rem; color: var(--white); margin-bottom: 18px; font-weight: 900; letter-spacing: -0.75px; line-height: 1.2; position: relative; }
         .hero h1 span { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .hero p { color: #a1a1aa; max-width: 640px; margin: 0 auto 36px; font-size: 16px; line-height: 1.75; position: relative; }
@@ -121,7 +121,7 @@
         .btn-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: #fff; box-shadow: 0 4px 14px rgba(220,38,38,0.3); }
         .btn-red:hover { background: linear-gradient(135deg, #f87171 0%, #ef4444 100%); box-shadow: 0 6px 20px rgba(220,38,38,0.4); transform: translateY(-1px); color: #fff; }
         .btn-yellow { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--black); box-shadow: 0 4px 14px var(--gold-glow); }
-        .btn-yellow:hover { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); box-shadow: 0 6px 20px rgba(245,158,11,0.4); transform: translateY(-1px); color: var(--black); }
+        .btn-yellow:hover { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); box-shadow: 0 6px 20px rgba(220,38,38,0.4); transform: translateY(-1px); color: var(--black); }
         .btn-green { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); color: #fff; }
         .btn-green:hover { background: linear-gradient(135deg, #86efac 0%, #4ade80 100%); transform: translateY(-1px); color: #fff; }
         .btn-blue { background: #2563eb; color: #fff; }
@@ -132,9 +132,9 @@
         .btn-outline-dark:hover { background: var(--surface-2); color: var(--text); }
 
         /* ===== SECTIONS ===== */
-        .section { padding: 60px 0; background: #171818; }
-        .section-alt { background: #1a1a1a; }
-        .section-title { font-family: 'Clash Display', sans-serif; font-size: 1.85rem; color: #FFFCEE; margin-bottom: 8px; font-weight: 500; padding-left: 16px; border-left: 4px solid #FDB515; letter-spacing: -0.2px; }
+        .section { padding: 60px 0; background: #0a0a0a; }
+        .section-alt { background: #111111; }
+        .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.85rem; color: #FFFFFF; margin-bottom: 8px; font-weight: 500; padding-left: 16px; border-left: 4px solid #DC2626; letter-spacing: -0.2px; }
         .section-sub { color: #6e6e6e; margin-bottom: 36px; font-size: 15px; padding-left: 20px; }
 
         /* ===== GRID ===== */
@@ -144,10 +144,10 @@
         .grid-4 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 
         /* ===== CARDS ===== */
-        .card { background: #212121; border: 1px solid rgba(255,252,238,.08); border-radius: 12px; overflow: hidden; transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s; }
-        .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.5); transform: translateY(-3px); border-color: rgba(253,181,21,0.3); }
+        .card { background: #161616; border: 1px solid rgba(255,252,238,.08); border-radius: 12px; overflow: hidden; transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s; }
+        .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.5); transform: translateY(-3px); border-color: rgba(220,38,38,0.3); }
         .card-body { padding: 24px; }
-        .card h3 { color: #FFFCEE; margin-bottom: 8px; font-size: 1.05rem; font-weight: 600; font-family: 'Clash Display', sans-serif; }
+        .card h3 { color: #FFFFFF; margin-bottom: 8px; font-size: 1.05rem; font-weight: 600; font-family: 'Barlow Condensed', sans-serif; }
         .card p { color: #9a9a9a; font-size: 14px; }
         .card-meta { display: flex; gap: 12px; font-size: 12px; color: #6e6e6e; margin-top: 12px; }
         .card-meta span { display: flex; align-items: center; gap: 4px; }
@@ -171,12 +171,12 @@
         .badge-news { background: var(--surface); color: var(--text-muted); }
 
         /* ===== TABLES ===== */
-        .c-table { width: 100%; border-collapse: collapse; background: #212121; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,252,238,.08); }
-        .c-table th { background: #171818; color: #FDB515; padding: 13px 16px; text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid #2d2d2d; font-weight: 700; }
-        .c-table td { padding: 12px 16px; border-bottom: 1px solid #2a2a2a; font-size: 14px; color: #FFFCEE; }
+        .c-table { width: 100%; border-collapse: collapse; background: #161616; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,252,238,.08); }
+        .c-table th { background: #0a0a0a; color: #DC2626; padding: 13px 16px; text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid #222222; font-weight: 700; }
+        .c-table td { padding: 12px 16px; border-bottom: 1px solid #2a2a2a; font-size: 14px; color: #FFFFFF; }
         .c-table tr:last-child td { border-bottom: none; }
         .c-table tr:hover td { background: #262626; }
-        .pct-bar { height: 6px; border-radius: 4px; background: #2d2d2d; overflow: hidden; width: 80px; }
+        .pct-bar { height: 6px; border-radius: 4px; background: #222222; overflow: hidden; width: 80px; }
         .pct-fill { height: 100%; border-radius: 4px; }
         .pct-green { background: linear-gradient(90deg, #4ade80, #22c55e); }
         .pct-red { background: linear-gradient(90deg, #f87171, #dc2626); }
@@ -196,16 +196,16 @@
         .pkg-features li::before { content: '✓'; color: var(--gold); margin-right: 8px; font-weight: 700; }
 
         /* ===== CTA ===== */
-        .cta { background: linear-gradient(135deg, var(--black) 0%, #1c1917 60%, var(--black) 100%); padding: 60px 40px; text-align: center; border-radius: 20px; margin: 32px 0; border: 1px solid var(--black-border); position: relative; overflow: hidden; }
-        .cta::before { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 400px; height: 200px; background: radial-gradient(ellipse, rgba(245,158,11,0.12) 0%, transparent 70%); pointer-events: none; }
+        .cta { background: linear-gradient(135deg, var(--black) 0%, #0d0d0d 60%, var(--black) 100%); padding: 60px 40px; text-align: center; border-radius: 20px; margin: 32px 0; border: 1px solid var(--black-border); position: relative; overflow: hidden; }
+        .cta::before { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 400px; height: 200px; background: radial-gradient(ellipse, rgba(220,38,38,0.12) 0%, transparent 70%); pointer-events: none; }
         .cta::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--black-border), transparent); }
         .cta h2 { color: var(--white); font-size: 1.85rem; margin-bottom: 14px; font-weight: 900; letter-spacing: -0.3px; position: relative; }
         .cta p { color: #a1a1aa; margin-bottom: 28px; font-size: 16px; position: relative; }
         .cta .btn { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--black); font-weight: 800; box-shadow: 0 4px 18px var(--gold-glow); position: relative; }
-        .cta .btn:hover { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); box-shadow: 0 6px 24px rgba(245,158,11,0.45); transform: translateY(-2px); }
+        .cta .btn:hover { background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%); box-shadow: 0 6px 24px rgba(220,38,38,0.45); transform: translateY(-2px); }
 
         /* ===== FOOTER ===== */
-        .footer { background: #171818; padding: 40px 0; margin-top: 0; border-top: 1px solid rgba(255,252,238,.06); position: relative; }
+        .footer { background: #0a0a0a; padding: 40px 0; margin-top: 0; border-top: 1px solid rgba(255,252,238,.06); position: relative; }
         .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 25%, var(--gold) 50%, var(--gold-dark) 75%, transparent 100%); }
         .footer .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
         .footer-links { display: flex; gap: 20px; list-style: none; flex-wrap: wrap; }
@@ -218,46 +218,46 @@
         .social-icons img { width: 18px; height: 18px; }
 
         /* ===== PAGE ===== */
-        .page { max-width: 900px; margin: 0 auto; padding: 52px 20px; background: #171818; min-height: 60vh; }
-        .page h1 { font-family: 'Clash Display', sans-serif; color: #FFFCEE; font-size: 2rem; margin-bottom: 24px; font-weight: 500; }
-        .page h2 { font-family: 'Clash Display', sans-serif; color: #FFFCEE; font-size: 1.4rem; margin: 32px 0 12px; font-weight: 500; }
+        .page { max-width: 900px; margin: 0 auto; padding: 52px 20px; background: #0a0a0a; min-height: 60vh; }
+        .page h1 { font-family: 'Barlow Condensed', sans-serif; color: #FFFFFF; font-size: 2rem; margin-bottom: 24px; font-weight: 500; }
+        .page h2 { font-family: 'Barlow Condensed', sans-serif; color: #FFFFFF; font-size: 1.4rem; margin: 32px 0 12px; font-weight: 500; }
         .page p { color: #9a9a9a; margin-bottom: 16px; line-height: 1.8; }
 
         /* ===== ARTICLE DETAIL ===== */
-        .article-detail { max-width: 800px; margin: 0 auto; padding: 52px 20px; background: #171818; min-height: 60vh; }
-        .article-detail h1 { font-family: 'Clash Display', sans-serif; color: #FFFCEE; font-size: 2rem; margin-bottom: 16px; line-height: 1.3; font-weight: 500; }
+        .article-detail { max-width: 800px; margin: 0 auto; padding: 52px 20px; background: #0a0a0a; min-height: 60vh; }
+        .article-detail h1 { font-family: 'Barlow Condensed', sans-serif; color: #FFFFFF; font-size: 2rem; margin-bottom: 16px; line-height: 1.3; font-weight: 500; }
         .article-detail .meta { display: flex; gap: 16px; font-size: 13px; color: #6e6e6e; margin-bottom: 28px; }
         .article-detail .content { color: #c0c0c0; line-height: 1.85; }
         .article-detail .content p { margin-bottom: 16px; }
-        .article-detail .content h2, .article-detail .content h3 { color: #FFFCEE; font-family: 'Clash Display', sans-serif; font-weight: 500; margin: 28px 0 14px; }
-        .article-detail .content a { color: #FDB515; }
-        .article-detail .content strong { color: #FFFCEE; }
+        .article-detail .content h2, .article-detail .content h3 { color: #FFFFFF; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; margin: 28px 0 14px; }
+        .article-detail .content a { color: #DC2626; }
+        .article-detail .content strong { color: #FFFFFF; }
         .article-detail .content ul, .article-detail .content ol { padding-left: 20px; margin-bottom: 16px; }
         .article-detail .content li { margin-bottom: 6px; }
         /* ── Article tables (Betting Analysis etc) ── */
         .article-detail .content table { width: 100%; border-collapse: collapse; margin: 24px 0; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,252,238,.08); }
         .article-detail .content table thead tr { background: #1e1e1e; }
-        .article-detail .content table thead th { padding: 11px 16px; text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #FDB515; border-bottom: 1px solid rgba(255,252,238,.1); white-space: nowrap; }
-        .article-detail .content table tbody tr { background: #212121; transition: background .15s; }
-        .article-detail .content table tbody tr:nth-child(even) { background: #1a1a1a; }
+        .article-detail .content table thead th { padding: 11px 16px; text-align: left; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #DC2626; border-bottom: 1px solid rgba(255,252,238,.1); white-space: nowrap; }
+        .article-detail .content table tbody tr { background: #161616; transition: background .15s; }
+        .article-detail .content table tbody tr:nth-child(even) { background: #111111; }
         .article-detail .content table tbody tr:hover { background: #272727; }
         .article-detail .content table tbody td { padding: 10px 16px; font-size: 13.5px; color: #c0c0c0; border-bottom: 1px solid rgba(255,252,238,.05); }
         .article-detail .content table tbody tr:last-child td { border-bottom: none; }
-        .article-detail .content table tbody td:first-child { color: #FFFCEE; font-weight: 600; }
+        .article-detail .content table tbody td:first-child { color: #FFFFFF; font-weight: 600; }
 
         /* ===== PAGINATION ===== */
         .pagination { display: flex; gap: 4px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
         .pagination a, .pagination span { padding: 8px 14px; border-radius: 8px; font-size: 14px; }
-        .pagination a { background: #212121; border: 1px solid #2d2d2d; color: #9a9a9a; transition: all 0.15s; }
-        .pagination a:hover { background: #2a2a2a; border-color: #FDB515; color: #FFFCEE; }
-        .pagination .active { background: #FDB515; color: #171818; border-color: #FDB515; font-weight: 700; }
+        .pagination a { background: #161616; border: 1px solid #222222; color: #9a9a9a; transition: all 0.15s; }
+        .pagination a:hover { background: #2a2a2a; border-color: #DC2626; color: #FFFFFF; }
+        .pagination .active { background: #DC2626; color: #0a0a0a; border-color: #DC2626; font-weight: 700; }
         .pagination .disabled { opacity: 0.3; pointer-events: none; }
 
         /* ===== SPORT FILTER ===== */
         .sport-filter { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
-        .sport-filter a { padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500; font-family: 'DM Sans', sans-serif; background: #212121; border: 1px solid #2d2d2d; color: #9a9a9a; transition: all 0.18s; }
-        .sport-filter a:hover { background: #2a2a2a; border-color: #3a3a3a; color: #FFFCEE; }
-        .sport-filter a.active { background: transparent; border-color: #FDB515; color: #FDB515; box-shadow: 0 0 12px rgba(253,181,21,0.15); }
+        .sport-filter a { padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; background: #161616; border: 1px solid #222222; color: #9a9a9a; transition: all 0.18s; }
+        .sport-filter a:hover { background: #2a2a2a; border-color: #3a3a3a; color: #FFFFFF; }
+        .sport-filter a.active { background: transparent; border-color: #DC2626; color: #DC2626; box-shadow: 0 0 12px rgba(220,38,38,0.15); }
 
         /* ===== ADMIN (unchanged — admin pages only) ===== */
         .admin-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
@@ -400,13 +400,13 @@
         .modal-overlay.active { display: flex; }
         @keyframes modalIn { from { opacity: 0; transform: scale(0.94) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         .modal-box {
-            background: #1a1a1a;
-            border: 1px solid rgba(253,181,21,0.2);
+            background: #111111;
+            border: 1px solid rgba(220,38,38,0.2);
             border-radius: 20px;
             padding: 36px 32px 32px;
             max-width: 420px;
             width: 100%;
-            box-shadow: 0 0 60px rgba(253,181,21,0.08), 0 32px 80px rgba(0,0,0,0.7);
+            box-shadow: 0 0 60px rgba(220,38,38,0.08), 0 32px 80px rgba(0,0,0,0.7);
             animation: modalIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
             position: relative;
             overflow: visible;
@@ -417,15 +417,15 @@
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #FDB515, transparent);
+            background: linear-gradient(90deg, transparent, #DC2626, transparent);
         }
         .modal-logo { text-align: center; margin-bottom: 6px; }
         .modal-logo img { height: 40px; width: auto; }
-        .modal-title { font-family: 'Clash Display', sans-serif; font-size: 1.4rem; font-weight: 500; color: #FFFCEE; text-align: center; margin-bottom: 6px; }
+        .modal-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 500; color: #FFFFFF; text-align: center; margin-bottom: 6px; }
         .modal-subtitle { font-size: 13px; color: #6e6e6e; text-align: center; margin-bottom: 24px; }
         .modal-tabs { display: flex; margin-bottom: 24px; border-radius: 50px; overflow: hidden; border: 1px solid rgba(255,252,238,.1); gap: 0; background: #111; padding: 4px; }
-        .modal-tab { flex: 1; padding: 9px; background: transparent; border: none; font-family: 'DM Sans', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #6e6e6e; border-radius: 50px; font-size: 13.5px; }
-        .modal-tab.active { background: #FDB515; color: #171818; }
+        .modal-tab { flex: 1; padding: 9px; background: transparent; border: none; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #6e6e6e; border-radius: 50px; font-size: 13.5px; }
+        .modal-tab.active { background: #DC2626; color: #0a0a0a; }
         .modal-tab-content { display: none; text-align: left; }
         .modal-tab-content.active { display: block; }
         .modal-input {
@@ -433,41 +433,41 @@
             padding: 13px 16px;
             border: 1px solid rgba(255,252,238,.1);
             border-radius: 10px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-size: 14px;
             margin-bottom: 12px;
             transition: border-color 0.2s, box-shadow 0.2s;
             background: #111;
-            color: #FFFCEE;
+            color: #FFFFFF;
         }
         .modal-input::placeholder { color: #4a4a4a; }
-        .modal-input:focus { outline: none; border-color: #FDB515; box-shadow: 0 0 0 3px rgba(253,181,21,0.12); }
+        .modal-input:focus { outline: none; border-color: #DC2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
         .modal-btn {
             width: 100%;
             padding: 14px;
-            background: #FDB515;
-            color: #171818;
+            background: #DC2626;
+            color: #0a0a0a;
             border: none;
             border-radius: 50px;
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-weight: 700;
             font-size: 15px;
             cursor: pointer;
             margin-top: 6px;
             transition: all 0.2s;
             letter-spacing: 0.1px;
-            box-shadow: 0 0 20px rgba(253,181,21,0.3);
+            box-shadow: 0 0 20px rgba(220,38,38,0.3);
         }
-        .modal-btn:hover { background: #ffc62a; box-shadow: 0 0 30px rgba(253,181,21,0.5); transform: translateY(-1px); }
+        .modal-btn:hover { background: #ffc62a; box-shadow: 0 0 30px rgba(220,38,38,0.5); transform: translateY(-1px); }
         .modal-remember { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-        .modal-remember input[type=checkbox] { width: 16px; height: 16px; accent-color: #FDB515; cursor: pointer; flex-shrink: 0; }
+        .modal-remember input[type=checkbox] { width: 16px; height: 16px; accent-color: #DC2626; cursor: pointer; flex-shrink: 0; }
         .modal-remember label { font-size: 13px; color: #9a9a9a; cursor: pointer; user-select: none; }
         .modal-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
         .modal-divider span { font-size: 12px; color: #4a4a4a; white-space: nowrap; }
         .modal-divider::before, .modal-divider::after { content: ''; flex: 1; height: 1px; background: rgba(255,252,238,.08); }
         .modal-error { color: #ef4444; font-size: 13px; margin-top: 6px; display: none; }
-        .modal-link { color: #FDB515; font-size: 13px; text-decoration: none; transition: opacity .15s; }
-        .modal-link:hover { opacity: 0.8; color: #FDB515; }
+        .modal-link { color: #DC2626; font-size: 13px; text-decoration: none; transition: opacity .15s; }
+        .modal-link:hover { opacity: 0.8; color: #DC2626; }
         .modal-close {
             position: absolute; top: 14px; right: 14px;
             background: rgba(255,252,238,.05);
@@ -478,20 +478,20 @@
             cursor: pointer; color: #6e6e6e; font-size: 18px; line-height: 1;
             transition: all 0.15s;
         }
-        .modal-close:hover { background: rgba(255,252,238,.1); color: #FFFCEE; }
+        .modal-close:hover { background: rgba(255,252,238,.1); color: #FFFFFF; }
     </style>
 </head>
 <body>
     {{-- Flash notifications --}}
     @if(session('info'))
-    <div id="flash-info" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#1a1a1a;border:1px solid rgba(253,181,21,.3);border-radius:50px;padding:12px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);">
+    <div id="flash-info" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#111111;border:1px solid rgba(220,38,38,.3);border-radius:50px;padding:12px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);">
         <span style="font-size:16px;">📧</span>
         <span style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;">{{ session('info') }}</span>
     </div>
     <script>setTimeout(function(){var t=document.getElementById('flash-info');if(t){t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(function(){t.remove()},400);}},5000);</script>
     @endif
     @if(session('error'))
-    <div id="flash-error" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#1a1a1a;border:1px solid rgba(239,68,68,.3);border-radius:50px;padding:12px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);">
+    <div id="flash-error" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;background:#111111;border:1px solid rgba(239,68,68,.3);border-radius:50px;padding:12px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);">
         <span style="font-size:16px;">⚠️</span>
         <span style="font-size:13px;font-weight:600;color:#f87171;white-space:nowrap;">{{ session('error') }}</span>
     </div>
@@ -500,9 +500,7 @@
     <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
     <header class="header">
         <div class="wrap">
-            <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('images/inspin-logo.png') }}?v=2" alt="INSPIN - Insider Picks Sports Information">
-            </a>
+            <a href="{{ route('home') }}" class="logo" style="text-decoration:none;display:flex;flex-direction:column;justify-content:center;padding:10px 0;"><div style="font-family:'Barlow Condensed','Inter',sans-serif;font-size:22px;font-weight:900;letter-spacing:.5px;line-height:1;color:#FFFFFF;">HANDICAPPER<span style="color:#DC2626;">911</span></div><div style="font-size:9px;color:#555;letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin-top:2px;">Expert Picks</div></a>
             <ul class="nav" id="mainNav">
                 {{-- Primary: revenue pages --}}
                 <li><a href="{{ route('articles') }}" class="{{ request()->routeIs('article*') || request()->routeIs('articles') ? 'active' : '' }}">Exclusive Articles</a></li>
@@ -607,11 +605,11 @@
                     <li><a href="{{ route('faq') }}">FAQ's</a></li>
                 </ul>
                 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-                    <a href="tel:+16108704799" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">
+                    <a href="tel:+16108704799" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">
                         📞 <span>610-870-4799</span>
                     </a>
-                    <a href="mailto:help@inspin.com" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">
-                        ✉️ <span>help@inspin.com</span>
+                    <a href="mailto:help@handicapper911.com" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">
+                        ✉️ <span>help@handicapper911.com</span>
                     </a>
                     <span style="display:flex;align-items:center;gap:6px;color:#4a4a4a;font-size:12px;cursor:default;">
                         💬 <span>WhatsApp · Coming Soon</span>
@@ -626,21 +624,21 @@
                     <a href="https://twitter.com/inspin" target="_blank" rel="noopener"><img src="{{ asset('images/social-twitter.png') }}" alt="X (Twitter)"></a>
                     <a href="https://www.youtube.com/channel/UCxPUSU7jxt_Ix3sRafRg1WA" target="_blank" rel="noopener"><img src="{{ asset('images/social-youtube.png') }}" alt="YouTube"></a>
                     <a href="javascript:void(0)" title="TikTok — Coming Soon" style="opacity:.4;cursor:default;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFCEE"><path d="M16.6 5.82c-.93-.93-1.45-2.18-1.45-3.5h-3.2v13.93c0 1.6-1.3 2.9-2.9 2.9a2.9 2.9 0 01-2.9-2.9 2.9 2.9 0 012.9-2.9c.32 0 .63.05.92.14V10.3a6.1 6.1 0 00-.92-.07c-3.36 0-6.08 2.72-6.08 6.08S6.6 22.4 9.96 22.4s6.08-2.72 6.08-6.08V9.1c1.3.93 2.9 1.48 4.6 1.48v-3.2c-1.5 0-2.8-.6-4.04-1.56z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M16.6 5.82c-.93-.93-1.45-2.18-1.45-3.5h-3.2v13.93c0 1.6-1.3 2.9-2.9 2.9a2.9 2.9 0 01-2.9-2.9 2.9 2.9 0 012.9-2.9c.32 0 .63.05.92.14V10.3a6.1 6.1 0 00-.92-.07c-3.36 0-6.08 2.72-6.08 6.08S6.6 22.4 9.96 22.4s6.08-2.72 6.08-6.08V9.1c1.3.93 2.9 1.48 4.6 1.48v-3.2c-1.5 0-2.8-.6-4.04-1.56z"/></svg>
                     </a>
                 </div>
             </div>
             <div>
-                <div class="footer-copy">&copy; {{ date('Y') }} Inspin.com - All Rights Reserved.</div>
+                <div class="footer-copy">&copy; {{ date('Y') }} Handicapper911.com - All Rights Reserved.</div>
                 <div style="color:#6e6e6e;font-size:11px;margin-top:10px;display:flex;align-items:center;gap:6px;">
                     🕗 <span>Mon – Sun · 8:00 AM – 10:00 PM Eastern</span>
                 </div>
                 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;">
-                    <a href="{{ route('terms') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">Terms of Service</a>
-                    <a href="{{ route('privacy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">Privacy Policy</a>
-                    <a href="{{ route('refund-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">Refund Policy</a>
-                    <a href="{{ route('cancellation-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">Cancellation Policy</a>
-                    <a href="{{ route('delivery-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#FDB515'" onmouseout="this.style.color='#6e6e6e'">Delivery Policy</a>
+                    <a href="{{ route('terms') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Terms of Service</a>
+                    <a href="{{ route('privacy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Privacy Policy</a>
+                    <a href="{{ route('refund-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Refund Policy</a>
+                    <a href="{{ route('cancellation-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Cancellation Policy</a>
+                    <a href="{{ route('delivery-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Delivery Policy</a>
                 </div>
                 <div style="color:#475569;font-size:11px;margin-top:12px;max-width:400px;">
                     Information contained within this website is for news and entertainment purposes only. Past performance is not a guarantee of future results.
@@ -654,16 +652,16 @@
         #contactBtn {
             position:fixed; bottom:88px; right:24px; z-index:8998;
             width:44px; height:44px; border-radius:50%;
-            background:#212121; border:1px solid rgba(253,181,21,.3);
+            background:#161616; border:1px solid rgba(220,38,38,.3);
             display:flex; align-items:center; justify-content:center;
             cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s;
             box-shadow:0 2px 12px rgba(0,0,0,.5);
         }
-        #contactBtn:hover { transform:scale(1.08); border-color:#FDB515; box-shadow:0 4px 20px rgba(253,181,21,.3); }
+        #contactBtn:hover { transform:scale(1.08); border-color:#DC2626; box-shadow:0 4px 20px rgba(220,38,38,.3); }
         #contactPanel {
             position:fixed; bottom:144px; right:24px; z-index:8997;
             width:240px; background:#1e1e1e;
-            border:1px solid rgba(253,181,21,.15); border-radius:14px;
+            border:1px solid rgba(220,38,38,.15); border-radius:14px;
             box-shadow:0 16px 48px rgba(0,0,0,.7);
             display:none; flex-direction:column; overflow:hidden;
             animation:chatSlideIn .22s cubic-bezier(.34,1.56,.64,1);
@@ -672,12 +670,12 @@
         #contactPanel-header { padding:12px 16px; border-bottom:1px solid rgba(255,252,238,.06); }
         .cp-item {
             display:flex; align-items:center; gap:10px;
-            padding:11px 16px; text-decoration:none; color:#FFFCEE;
+            padding:11px 16px; text-decoration:none; color:#FFFFFF;
             font-size:13px; font-weight:500; transition:background .15s;
             border-bottom:1px solid rgba(255,252,238,.04);
         }
         .cp-item:last-child { border-bottom:none; }
-        .cp-item:hover { background:rgba(253,181,21,.06); color:#FDB515; }
+        .cp-item:hover { background:rgba(220,38,38,.06); color:#DC2626; }
         .cp-icon { font-size:16px; width:20px; text-align:center; flex-shrink:0; }
         @media (max-width:520px) {
             #contactBtn { bottom:80px; right:16px; }
@@ -685,19 +683,19 @@
         }
     </style>
     <button id="contactBtn" onclick="toggleContactPanel()" aria-label="Contact options" title="Contact Us">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDB515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .93h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
         </svg>
     </button>
     <div id="contactPanel">
         <div id="contactPanel-header">
-            <div style="font-size:12px;font-weight:700;color:#FDB515;text-transform:uppercase;letter-spacing:.6px;">Contact Us</div>
+            <div style="font-size:12px;font-weight:700;color:#DC2626;text-transform:uppercase;letter-spacing:.6px;">Contact Us</div>
         </div>
         <a href="tel:+16108704799" class="cp-item">
             <span class="cp-icon">📞</span> 610-870-4799
         </a>
         <button onclick="toggleChat();toggleContactPanel();" class="cp-item" style="background:none;border:none;cursor:pointer;width:100%;text-align:left;">
-            <span class="cp-icon">🤖</span> INSPIN Chatbot
+            <span class="cp-icon">🤖</span> 911 Assistant
         </button>
         <span class="cp-item" style="opacity:.45;cursor:default;">
             <span class="cp-icon">💬</span> WhatsApp · Soon
@@ -708,7 +706,7 @@
         <a href="{{ route('contact') }}#ticket" class="cp-item">
             <span class="cp-icon">🎫</span> Send a Ticket
         </a>
-        <a href="mailto:help@inspin.com" class="cp-item">
+        <a href="mailto:help@handicapper911.com" class="cp-item">
             <span class="cp-icon">✉️</span> Email Support
         </a>
     </div>
@@ -731,11 +729,9 @@
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal()">&times;</button>
 
-            <div class="modal-logo">
-                <img src="{{ asset('images/inspin-logo.png') }}?v=2" alt="INSPIN">
-            </div>
+            <div class="modal-logo"><div style="font-family:'Barlow Condensed','Inter',sans-serif;font-size:20px;font-weight:900;color:#FFFFFF;letter-spacing:.5px;">HANDICAPPER<span style="color:#DC2626;">911</span></div></div>
             <div id="modalTitle" class="modal-title">Welcome Back</div>
-            <div id="modalSubtitle" class="modal-subtitle">Sign in to access your picks</div>
+            <div id="modalSubtitle" class="modal-subtitle">Sign in to access expert picks</div>
 
             <div class="modal-tabs">
                 <button class="modal-tab active" id="tabLoginBtn" onclick="switchTab('login')">Log In</button>
@@ -771,21 +767,21 @@
             <div id="registerTab" class="modal-tab-content">
                 {{-- Step 1: Disclaimer (shown first) --}}
                 <div id="registerDisclaimer">
-                    <div style="background:rgba(253,181,21,.06);border:1px solid rgba(253,181,21,.2);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:12.5px;color:#9a9a9a;line-height:1.75;">
-                        <strong style="color:#FDB515;display:block;font-size:13px;margin-bottom:8px;letter-spacing:.2px;">THIS IS NOT A GAMBLING SITE</strong>
+                    <div style="background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);border-radius:10px;padding:16px 18px;margin-bottom:16px;font-size:12.5px;color:#9a9a9a;line-height:1.75;">
+                        <strong style="color:#DC2626;display:block;font-size:13px;margin-bottom:8px;letter-spacing:.2px;">THIS IS NOT A GAMBLING SITE</strong>
                         Information contained within this website is for news and entertainment purposes only. Use of this information in violation of State, Federal, or Local laws is strictly prohibited. Past performance is not a guarantee of future results.<br><br>
                         Do you think you may have a gambling problem? If so, please contact a specialist. We are here for entertainment purposes, but your personal mental health and financial security are very important.<br><br>
-                        <strong style="color:#FFFCEE;">Billing:</strong> Packages are <strong style="color:#FFFCEE;">one-time charges</strong> for the access period selected — there is no recurring or automatic billing, and your card will not be charged again after that period ends. Any credit card charges will appear as <strong style="color:#FFFCEE;">"INSPIN"</strong> on your statement. For issues, call 610-870-4799 or use the ticket system.
+                        <strong style="color:#FFFFFF;">Billing:</strong> Packages are <strong style="color:#FFFFFF;">one-time charges</strong> for the access period selected — there is no recurring or automatic billing, and your card will not be charged again after that period ends. Any credit card charges will appear as <strong style="color:#FFFFFF;">"Handicapper911"</strong> on your statement. For issues, call 610-870-4799 or use the ticket system.
                     </div>
                     {{-- Checkboxes --}}
                     <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
                         <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
-                            <input type="checkbox" id="agreeTerms" style="width:16px;height:16px;accent-color:#FDB515;flex-shrink:0;margin-top:2px;">
-                            <span style="font-size:13px;color:#9a9a9a;line-height:1.5;">I agree to the <a href="{{ route('terms') }}" target="_blank" style="color:#FDB515;text-decoration:underline;text-underline-offset:2px;">Terms of Service</a></span>
+                            <input type="checkbox" id="agreeTerms" style="width:16px;height:16px;accent-color:#DC2626;flex-shrink:0;margin-top:2px;">
+                            <span style="font-size:13px;color:#9a9a9a;line-height:1.5;">I agree to the <a href="{{ route('terms') }}" target="_blank" style="color:#DC2626;text-decoration:underline;text-underline-offset:2px;">Terms of Service</a></span>
                         </label>
                         <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
-                            <input type="checkbox" id="agreePrivacy" style="width:16px;height:16px;accent-color:#FDB515;flex-shrink:0;margin-top:2px;">
-                            <span style="font-size:13px;color:#9a9a9a;line-height:1.5;">I agree to the <a href="{{ route('privacy') }}" target="_blank" style="color:#FDB515;text-decoration:underline;text-underline-offset:2px;">Privacy Policy</a></span>
+                            <input type="checkbox" id="agreePrivacy" style="width:16px;height:16px;accent-color:#DC2626;flex-shrink:0;margin-top:2px;">
+                            <span style="font-size:13px;color:#9a9a9a;line-height:1.5;">I agree to the <a href="{{ route('privacy') }}" target="_blank" style="color:#DC2626;text-decoration:underline;text-underline-offset:2px;">Privacy Policy</a></span>
                         </label>
                     </div>
                     <div id="checkboxError" style="color:#ef4444;font-size:12px;margin-bottom:10px;display:none;">Please agree to both the Terms of Service and Privacy Policy to continue.</div>
@@ -957,12 +953,12 @@
                 document.getElementById('tabLoginBtn').classList.add('active');
                 document.getElementById('loginTab').classList.add('active');
                 document.getElementById('modalTitle').textContent = 'Welcome Back';
-                document.getElementById('modalSubtitle').textContent = 'Sign in to access your picks';
+                document.getElementById('modalSubtitle').textContent = 'Sign in to access expert picks';
             } else {
                 document.getElementById('tabRegisterBtn').classList.add('active');
                 document.getElementById('registerTab').classList.add('active');
                 document.getElementById('modalTitle').textContent = 'Create Account';
-                document.getElementById('modalSubtitle').textContent = 'Join INSPIN and start winning';
+                document.getElementById('modalSubtitle').textContent = 'Join Handicapper911 and start winning';
             }
         }
         
@@ -1029,11 +1025,11 @@
                         '<div style="font-size:3rem;margin-bottom:14px;">📧</div>' +
                         '<h3 style="color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:8px;">Check Your Email</h3>' +
                         '<p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.7;margin-bottom:6px;">' +
-                        'We sent a verification link to<br><strong style="color:#FDB515;">' + regEmail + '</strong>' +
+                        'We sent a verification link to<br><strong style="color:#DC2626;">' + regEmail + '</strong>' +
                         '</p>' +
                         '<p style="color:rgba(255,255,255,.4);font-size:12px;margin-bottom:18px;">Click the link in that email to activate your account and start your <strong style="color:#fff;">7-day free trial</strong>.</p>' +
-                        '<div style="background:rgba(253,181,21,.06);border:1px solid rgba(253,181,21,.15);border-radius:10px;padding:14px;margin-bottom:16px;font-size:12px;color:rgba(255,255,255,.4);text-align:left;">' +
-                        '<strong style="color:#FDB515;display:block;margin-bottom:4px;">📬 Didn\'t receive it?</strong>' +
+                        '<div style="background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.15);border-radius:10px;padding:14px;margin-bottom:16px;font-size:12px;color:rgba(255,255,255,.4);text-align:left;">' +
+                        '<strong style="color:#DC2626;display:block;margin-bottom:4px;">📬 Didn\'t receive it?</strong>' +
                         'Check your <strong style="color:#fff;">spam or junk folder</strong> first. If it\'s not there, click the button below to resend.' +
                         '</div>' +
                         '<button id="resendVerifyBtn" onclick="resendVerification(\'' + regEmail + '\')" ' +
@@ -1062,12 +1058,12 @@
         #contactBtn {
             position:fixed; bottom:88px; right:24px; z-index:8990;
             width:50px; height:50px; border-radius:50%;
-            background:#2d2d2d; border:1.5px solid rgba(255,252,238,.35);
+            background:#222222; border:1.5px solid rgba(255,252,238,.35);
             cursor:pointer; display:flex; align-items:center; justify-content:center;
             box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 0 1px rgba(255,252,238,.08);
             transition:border-color .2s, box-shadow .2s, background .2s;
         }
-        #contactBtn:hover { background:#3a3a3a; border-color:rgba(253,181,21,.6); box-shadow:0 4px 20px rgba(253,181,21,.2); }
+        #contactBtn:hover { background:#3a3a3a; border-color:rgba(220,38,38,.6); box-shadow:0 4px 20px rgba(220,38,38,.2); }
         #contactMenu {
             position:fixed; bottom:148px; right:24px; z-index:8989;
             display:flex; flex-direction:column; gap:10px; align-items:flex-end;
@@ -1080,8 +1076,8 @@
             display:flex; align-items:center; gap:10px; cursor:pointer;
         }
         .contact-label {
-            background:#1a1a1a; border:1px solid rgba(255,252,238,.1);
-            color:#FFFCEE; font-size:12px; font-weight:600;
+            background:#111111; border:1px solid rgba(255,252,238,.1);
+            color:#FFFFFF; font-size:12px; font-weight:600;
             padding:6px 12px; border-radius:8px; white-space:nowrap;
             box-shadow:0 2px 10px rgba(0,0,0,.3);
         }
@@ -1098,7 +1094,7 @@
     <div id="contactMenu">
         <div class="contact-item">
             <span class="contact-label">Call Us</span>
-            <a href="tel:#" class="contact-icon" style="background:#2d2d2d;border:1px solid rgba(255,252,238,.12);" title="Call">
+            <a href="tel:#" class="contact-icon" style="background:#222222;border:1px solid rgba(255,252,238,.12);" title="Call">
                 📞
             </a>
         </div>
@@ -1127,7 +1123,7 @@
 
     {{-- Contact Toggle Button --}}
     <button id="contactBtn" onclick="toggleContact()" title="Contact Us">
-        <svg width="20" height="20" fill="none" stroke="#FFFCEE" stroke-width="2" viewBox="0 0 24 24" id="contactIcon"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        <svg width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2" viewBox="0 0 24 24" id="contactIcon"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
     </button>
 
     <script>
@@ -1136,7 +1132,7 @@
         contactOpen = !contactOpen;
         document.getElementById('contactMenu').classList.toggle('open', contactOpen);
         var icon = document.getElementById('contactIcon');
-        icon.style.stroke = contactOpen ? '#FDB515' : '#FFFCEE';
+        icon.style.stroke = contactOpen ? '#DC2626' : '#FFFFFF';
     }
     // Close contact menu if chat opens
     var origToggleChat = typeof toggleChat === 'function' ? toggleChat : null;
@@ -1147,31 +1143,31 @@
         #chatBtn {
             position:fixed; bottom:24px; right:24px; z-index:9000;
             width:54px; height:54px; border-radius:50%;
-            background:linear-gradient(135deg,#FDB515,#e09c0d);
+            background:linear-gradient(135deg,#DC2626,#b91c1c);
             border:none; cursor:pointer;
-            box-shadow:0 4px 20px rgba(253,181,21,.45), 0 0 0 0 rgba(253,181,21,.4);
+            box-shadow:0 4px 20px rgba(220,38,38,.45), 0 0 0 0 rgba(220,38,38,.4);
             display:flex; align-items:center; justify-content:center;
             transition:transform .2s, box-shadow .2s;
             animation:chatPulse 2.5s infinite;
         }
-        #chatBtn:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(253,181,21,.6); animation:none; }
+        #chatBtn:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(220,38,38,.6); animation:none; }
         @keyframes chatPulse {
-            0%,100% { box-shadow:0 4px 20px rgba(253,181,21,.45),0 0 0 0 rgba(253,181,21,.35); }
-            50%      { box-shadow:0 4px 20px rgba(253,181,21,.45),0 0 0 10px rgba(253,181,21,0); }
+            0%,100% { box-shadow:0 4px 20px rgba(220,38,38,.45),0 0 0 0 rgba(220,38,38,.35); }
+            50%      { box-shadow:0 4px 20px rgba(220,38,38,.45),0 0 0 10px rgba(220,38,38,0); }
         }
         #chatBadge {
             position:absolute; top:-4px; right:-4px;
             width:18px; height:18px; border-radius:50%;
             background:#ef4444; color:#fff; font-size:10px; font-weight:700;
             display:flex; align-items:center; justify-content:center;
-            border:2px solid #171818;
+            border:2px solid #0a0a0a;
         }
         #chatPanel {
             position:fixed; bottom:88px; right:24px; z-index:8999;
             width:340px; max-height:520px;
-            background:#1a1a1a; border:1px solid rgba(253,181,21,.2);
+            background:#111111; border:1px solid rgba(220,38,38,.2);
             border-radius:16px; overflow:hidden;
-            box-shadow:0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(253,181,21,.06);
+            box-shadow:0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(220,38,38,.06);
             display:none; flex-direction:column;
             animation:chatSlideIn .22s cubic-bezier(.34,1.56,.64,1);
         }
@@ -1179,7 +1175,7 @@
         @keyframes chatSlideIn { from{opacity:0;transform:translateY(16px) scale(.96)} to{opacity:1;transform:none} }
         #chatHeader {
             background:linear-gradient(135deg,#1e1e1e,#252525);
-            border-bottom:1px solid rgba(253,181,21,.15);
+            border-bottom:1px solid rgba(220,38,38,.15);
             padding:14px 16px; display:flex; align-items:center; gap:10px; flex-shrink:0;
         }
         #chatAvatar {
@@ -1193,7 +1189,7 @@
         }
         #chatMessages::-webkit-scrollbar { width:4px; }
         #chatMessages::-webkit-scrollbar-track { background:transparent; }
-        #chatMessages::-webkit-scrollbar-thumb { background:#2d2d2d; border-radius:4px; }
+        #chatMessages::-webkit-scrollbar-thumb { background:#222222; border-radius:4px; }
         .chat-msg { display:flex; gap:8px; align-items:flex-end; }
         .chat-msg.user { flex-direction:row-reverse; }
         .chat-bubble {
@@ -1206,30 +1202,30 @@
             border-bottom-left-radius:4px;
         }
         .chat-bubble.user {
-            background:linear-gradient(135deg,#FDB515,#e09c0d);
-            color:#171818; font-weight:600; border-bottom-right-radius:4px;
+            background:linear-gradient(135deg,#DC2626,#b91c1c);
+            color:#0a0a0a; font-weight:600; border-bottom-right-radius:4px;
         }
         .chat-time { font-size:10px; color:#4a4a4a; margin-top:2px; text-align:center; }
         #chatTyping { display:none; align-items:center; gap:6px; padding:0 4px; }
-        #chatTyping span { width:6px; height:6px; border-radius:50%; background:#FDB515; opacity:.4; animation:typingDot 1.2s infinite; }
+        #chatTyping span { width:6px; height:6px; border-radius:50%; background:#DC2626; opacity:.4; animation:typingDot 1.2s infinite; }
         #chatTyping span:nth-child(2) { animation-delay:.2s; }
         #chatTyping span:nth-child(3) { animation-delay:.4s; }
         @keyframes typingDot { 0%,80%,100%{opacity:.4;transform:scale(1)} 40%{opacity:1;transform:scale(1.2)} }
         #chatInputArea {
             border-top:1px solid rgba(255,252,238,.08);
             padding:12px; display:flex; gap:8px; align-items:center; flex-shrink:0;
-            background:#171818;
+            background:#0a0a0a;
         }
         #chatInput {
-            flex:1; background:#212121; border:1px solid rgba(255,252,238,.1);
-            border-radius:50px; padding:9px 16px; color:#FFFCEE; font-size:13px;
-            font-family:'DM Sans',sans-serif; outline:none; transition:border-color .2s;
+            flex:1; background:#161616; border:1px solid rgba(255,252,238,.1);
+            border-radius:50px; padding:9px 16px; color:#FFFFFF; font-size:13px;
+            font-family:'Inter',sans-serif; outline:none; transition:border-color .2s;
         }
         #chatInput::placeholder { color:#4a4a4a; }
-        #chatInput:focus { border-color:rgba(253,181,21,.4); }
+        #chatInput:focus { border-color:rgba(220,38,38,.4); }
         #chatSend {
             width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
-            background:linear-gradient(135deg,#FDB515,#e09c0d); display:flex;
+            background:linear-gradient(135deg,#DC2626,#b91c1c); display:flex;
             align-items:center; justify-content:center; flex-shrink:0;
             transition:transform .15s, opacity .15s;
         }
@@ -1240,7 +1236,7 @@
     {{-- Chat Button --}}
     <button id="chatBtn" onclick="toggleChat()" aria-label="Open AI Support Chat">
         <span id="chatBadge">1</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
         </svg>
     </button>
@@ -1252,7 +1248,7 @@
                 <img src="{{ asset('images/chat-bot.png') }}" alt="INSPIN Assistant" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
             </div>
             <div style="flex:1;">
-                <div style="font-size:13.5px;font-weight:700;color:#FFFCEE;font-family:'Clash Display',sans-serif;">INSPIN Assistant</div>
+                <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;">INSPIN Assistant</div>
                 <div style="font-size:10px;color:#00D15B;display:flex;align-items:center;gap:4px;">
                     <span style="width:6px;height:6px;border-radius:50%;background:#00D15B;display:inline-block;"></span> Online · Replies instantly
                 </div>
@@ -1279,7 +1275,7 @@
         <div id="chatInputArea">
             <input id="chatInput" type="text" placeholder="Ask me anything about INSPIN…" maxlength="400" onkeydown="if(event.key==='Enter')sendChat()">
             <button id="chatSend" onclick="sendChat()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#171818" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
         </div>
     </div>
@@ -1419,3 +1415,5 @@
     </script>
 </body>
 </html>
+
+
