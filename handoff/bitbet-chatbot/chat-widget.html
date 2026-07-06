@@ -1,0 +1,182 @@
+<!--
+  BitBet AI Assistant — chat widget.
+  Tailwind CSS + vanilla JS, no framework dependency.
+
+  Setup:
+    1. Paste this whole block right before </body> on every page (or
+       include it from a shared footer/partial).
+    2. Update CHAT_ENDPOINT below to point at wherever chat.php is hosted.
+    3. Swap the avatar image path / colors to match BitBet's branding.
+-->
+
+<!-- Chat toggle button -->
+<button id="chatBtn" onclick="toggleChat()" aria-label="Open AI Support Chat"
+    class="fixed bottom-6 right-6 z-[9000] w-14 h-14 rounded-full bg-amber-400 hover:scale-105 shadow-lg flex items-center justify-center transition-transform">
+    <span id="chatBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#171818" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+</button>
+
+<!-- Chat panel -->
+<div id="chatPanel" class="hidden fixed bottom-24 right-6 z-[8999] w-[340px] max-h-[70vh] bg-[#171818] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div class="flex items-center gap-3 p-4 border-b border-white/10">
+        <img src="/images/chat-bot.png" alt="BitBet Assistant" class="w-9 h-9 rounded-full object-cover bg-black">
+        <div class="flex-1">
+            <div class="text-sm font-bold text-white">BitBet Assistant</div>
+            <div class="text-[10px] text-green-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span> Online · Replies instantly
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 flex items-center justify-center">&times;</button>
+    </div>
+
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="flex items-start gap-2">
+            <img src="/images/chat-bot.png" alt="" class="w-7 h-7 rounded-full object-cover bg-black flex-shrink-0">
+            <div>
+                <div class="bg-white/5 text-gray-100 text-sm rounded-xl rounded-tl-none px-3 py-2 max-w-[230px]">
+                    👋 Hi! I'm the BitBet Assistant. What can I help you with?
+                </div>
+                <div class="text-[10px] text-gray-500 mt-1">Just now</div>
+            </div>
+        </div>
+        <div id="chatTyping" class="hidden flex items-start gap-2">
+            <img src="/images/chat-bot.png" class="w-7 h-7 rounded-full object-cover bg-black flex-shrink-0">
+            <div class="bg-white/5 rounded-xl rounded-tl-none px-4 py-3 flex gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" style="animation-delay:.2s"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" style="animation-delay:.4s"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2 p-3 border-t border-white/10">
+        <input id="chatInput" type="text" placeholder="Ask me anything about BitBet…" maxlength="400"
+            onkeydown="if(event.key==='Enter')sendChat()"
+            class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-amber-400/50">
+        <button id="chatSend" onclick="sendChat()" class="w-9 h-9 rounded-full bg-amber-400 hover:scale-105 disabled:opacity-40 flex items-center justify-center transition-transform">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#171818" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+    </div>
+</div>
+
+<script>
+// === EDIT THIS to wherever chat.php is hosted ===
+var CHAT_ENDPOINT = '/chat.php';
+
+var chatOpen = false;
+var chatHistory = [];
+var botAvatarHtml = '<img src="/images/chat-bot.png" class="w-7 h-7 rounded-full object-cover bg-black flex-shrink-0">';
+
+function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatPanel').classList.toggle('hidden', !chatOpen);
+    document.getElementById('chatBadge').style.display = chatOpen ? 'none' : 'flex';
+    sessionStorage.setItem('chatOpen', chatOpen ? '1' : '0');
+    if (chatOpen) { scrollChat(); document.getElementById('chatInput').focus(); }
+}
+
+function restoreChat() {
+    try {
+        var saved = JSON.parse(sessionStorage.getItem('chatHistory') || '[]');
+        if (saved.length > 0) {
+            var msgs = document.getElementById('chatMessages');
+            var typing = document.getElementById('chatTyping');
+            while (msgs.firstChild && msgs.firstChild !== typing) {
+                msgs.removeChild(msgs.firstChild);
+            }
+            saved.forEach(function (m) {
+                appendMsg(m.role === 'user' ? 'user' : 'bot', m.content, m.time);
+                chatHistory.push({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content });
+            });
+        }
+    } catch (e) {}
+
+    if (sessionStorage.getItem('chatOpen') === '1') {
+        chatOpen = true;
+        document.getElementById('chatPanel').classList.remove('hidden');
+        document.getElementById('chatBadge').style.display = 'none';
+        scrollChat();
+    }
+}
+document.addEventListener('DOMContentLoaded', restoreChat);
+
+function sendChat() {
+    var input = document.getElementById('chatInput');
+    var msg = input.value.trim();
+    if (!msg) return;
+
+    input.value = '';
+    document.getElementById('chatSend').disabled = true;
+
+    var msgTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    appendMsg('user', msg);
+    chatHistory.push({ role: 'user', content: msg });
+
+    var stored = JSON.parse(sessionStorage.getItem('chatHistory') || '[]');
+    stored.push({ role: 'user', content: msg, time: msgTime });
+    sessionStorage.setItem('chatHistory', JSON.stringify(stored));
+
+    var typing = document.getElementById('chatTyping');
+    typing.classList.remove('hidden');
+    scrollChat();
+
+    fetch(CHAT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg, history: chatHistory.slice(-8) })
+    })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            typing.classList.add('hidden');
+            var reply = data.reply || 'Sorry, I had trouble with that. Please try again!';
+            var repTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            appendMsg('bot', reply);
+            chatHistory.push({ role: 'assistant', content: reply });
+
+            var stored2 = JSON.parse(sessionStorage.getItem('chatHistory') || '[]');
+            stored2.push({ role: 'assistant', content: reply, time: repTime });
+            sessionStorage.setItem('chatHistory', JSON.stringify(stored2));
+        })
+        .catch(function () {
+            typing.classList.add('hidden');
+            appendMsg('bot', 'Having a brief connection issue. Please try again in a moment!');
+        })
+        .finally(function () {
+            document.getElementById('chatSend').disabled = false;
+            document.getElementById('chatInput').focus();
+        });
+}
+
+function appendMsg(role, text, savedTime) {
+    var msgs = document.getElementById('chatMessages');
+    var typing = document.getElementById('chatTyping');
+
+    var div = document.createElement('div');
+    var time = savedTime || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    if (role === 'bot') {
+        div.className = 'flex items-start gap-2';
+        div.innerHTML = botAvatarHtml +
+            '<div><div class="bg-white/5 text-gray-100 text-sm rounded-xl rounded-tl-none px-3 py-2 max-w-[230px]">' + escHtml(text) + '</div>' +
+            '<div class="text-[10px] text-gray-500 mt-1">' + time + '</div></div>';
+    } else {
+        div.className = 'flex justify-end';
+        div.innerHTML = '<div><div class="bg-amber-400 text-[#171818] text-sm rounded-xl rounded-tr-none px-3 py-2 max-w-[230px] ml-auto">' + escHtml(text) + '</div>' +
+            '<div class="text-[10px] text-gray-500 mt-1 text-right">' + time + '</div></div>';
+    }
+
+    msgs.insertBefore(div, typing);
+    scrollChat();
+}
+
+function scrollChat() {
+    var msgs = document.getElementById('chatMessages');
+    msgs.scrollTop = msgs.scrollHeight;
+}
+
+function escHtml(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+}
+</script>
