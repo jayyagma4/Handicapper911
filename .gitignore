@@ -27,3 +27,5 @@ vendor/
 /.env
 /public/build
 /public/hot
+# Claude Code settings
+.claude/
