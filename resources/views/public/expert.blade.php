@@ -111,10 +111,10 @@
                         @if(auth()->user()->canViewPick($pick))
                             <div style="font-size:12px;color:#9a9a9a;">{{ $pick->pick }}</div>
                         @else
-                            <div style="font-size:12px;color:#6e6e6e;">🔒 {{ $pick->stars }}★ Pick — Upgrade to view</div>
+                            <div style="font-size:12px;color:#6e6e6e;display:flex;align-items:center;gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> {{ $pick->stars }}★ Pick — Upgrade to view</div>
                         @endif
                     @else
-                        <div style="font-size:12px;color:#6e6e6e;">🔒 Members only</div>
+                        <div style="font-size:12px;color:#6e6e6e;display:flex;align-items:center;gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Members only</div>
                     @endauth
                 </div>
 

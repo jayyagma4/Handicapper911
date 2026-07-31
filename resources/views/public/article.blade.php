@@ -50,7 +50,7 @@
 
     @if($article->is_premium && (!auth()->check() || auth()->user()->role === 'free'))
         <div style="background:#212121;border:1px solid rgba(253,181,21,.2);border-radius:12px;padding:36px;text-align:center;margin:24px 0;">
-            <div style="font-size:2.5rem;margin-bottom:14px;">🔒</div>
+            <div style="display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(251,2,8,0.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 14px rgba(251,2,8,.35))"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
             <h3 style="color:#FFFCEE;margin-bottom:8px;font-family:'Clash Display',sans-serif;font-weight:500;">Premium Content</h3>
             <p style="color:#6e6e6e;margin-bottom:20px;">This article requires an active subscription to read.</p>
             <a href="{{ route('join') }}" style="display:inline-block;padding:12px 32px;background:#FDB515;color:#171818;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 0 20px rgba(253,181,21,.3);">View Packages</a>
@@ -183,7 +183,7 @@
             {{-- Quick Stats --}}
             @if(!empty($ai['stats']))
             <div style="padding:14px 16px;border-bottom:1px solid rgba(255,252,238,.06);">
-                <div style="font-size:10px;color:#6366f1;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:8px;">📊 Quick Stats</div>
+                <div style="font-size:10px;color:#6366f1;text-transform:uppercase;letter-spacing:.6px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:4px;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Quick Stats</div>
                 @foreach($ai['stats'] as $stat)
                 <div style="display:flex;gap:8px;margin-bottom:6px;font-size:12.5px;color:#c0c0c0;line-height:1.5;">
                     <span style="color:#3b82f6;flex-shrink:0;">›</span><span>{{ $stat }}</span>

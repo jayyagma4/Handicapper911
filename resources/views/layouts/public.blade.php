@@ -2,17 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <!-- Announcement bar flash prevention: runs before first paint -->
+    <script>try{if(localStorage.getItem('annBarDismissed')==='1')document.documentElement.classList.add('ann-gone');}catch(e){}</script>
+    <style>
+    html.ann-gone #announcementBar{display:none!important;}
+    html.ann-gone .header{top:0!important;}
+    html.ann-gone body:not(.has-hero){padding-top:90px!important;}
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'INSPIN - Sports Betting Analysis & Picks')</title>
+    <title>@yield('title', 'Handicapper911 | Expert Sports Picks & Analysis')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/inspin Logo3.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/inspin Logo3.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/inspin Logo3.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/Logo.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/Logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/Logo.png') }}">
     <meta name="description" content="@yield('meta', 'Handicapper911 - Professional sports handicapping, expert picks, live odds, and betting analysis for NFL, NBA, MLB, NHL.')">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* ===== DESIGN TOKENS ===== */
         :root {
@@ -35,7 +41,8 @@
         /* ===== BASE ===== */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { overflow-x: hidden; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #FFFFFF; line-height: 1.6; overflow-x: hidden; max-width: 100vw; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #FFFFFF; line-height: 1.6; overflow-x: hidden; max-width: 100vw; padding-top: 123px; }
+        body.has-hero { padding-top: 0; }
         a { color: var(--text); text-decoration: none; transition: color 0.15s; }
         a:hover { color: var(--gold); }
         img { max-width: 100%; }
@@ -44,65 +51,59 @@
 
         /* ===== HEADER AUTH (right side) ===== */
         .header-auth { display: flex; gap: 18px; align-items: center; flex-shrink: 0; }
-        .header-login { color: #FFFFFF; font-size: 13.5px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; transition: color 0.15s; cursor: pointer; background: none; border: none; padding: 0; opacity: 0.75; }
-        .header-login:hover { color: #FFFFFF; opacity: 1; }
-        .header-signup { display: inline-block; padding: 8px 22px; border: 1px solid rgba(220,38,38,0.5); border-radius: 50px; color: #DC2626; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.18s, border-color 0.18s; white-space: nowrap; background: rgba(220,38,38,0.08); }
-        .header-signup:hover { background: rgba(220,38,38,0.16); border-color: #DC2626; color: #DC2626; }
+        .header-login { color: rgba(255,255,255,.72); font-size: 13.5px; font-weight: 500; font-family: 'Inter', sans-serif; text-decoration: none; transition: color 0.15s; cursor: pointer; background: none; border: none; padding: 0; }
+        .header-login:hover { color: #FFFFFF; }
+        .header-login-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border: 1px solid rgba(255,255,255,.16); border-radius: 50px; color: rgba(255,255,255,.85); font-size: 13.5px; font-weight: 600; font-family: 'Inter', sans-serif; text-decoration: none; transition: all 0.18s; white-space: nowrap; background: rgba(255,255,255,.04); cursor: pointer; }
+        .header-login-btn:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.35); color: #FFFFFF; }
+        .header-signup { display: inline-block; padding: 8px 22px; border: 1.5px solid #FB0208; border-radius: 50px; color: #FFFFFF; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: all 0.18s; white-space: nowrap; background: #FB0208; letter-spacing: .2px; cursor: pointer; }
+        .header-signup:hover { background: #e00007; border-color: #e00007; color: #FFFFFF; box-shadow: 0 4px 16px rgba(251,2,8,.35); transform: translateY(-1px); }
         .header-user-name { color: #a1a1aa; font-size: 13px; }
         .header-dash-link { color: #d4d4d8; font-size: 13px; font-weight: 600; text-decoration: none; transition: color .15s; }
         .header-dash-link:hover { color: var(--gold); }
         .header-logout-btn { background: none; border: none; color: #71717a; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; transition: color .15s; }
         .header-logout-btn:hover { color: #ef4444; }
 
-        /* ===== HEADER — sticky glass ===== */
-        .header { background: rgba(23,24,24,0.97); border-bottom: 1px solid rgba(255,252,238,.06); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 0 rgba(255,255,255,.04), 0 4px 24px rgba(0,0,0,0.5); }
-        .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 100%); }
-        .header .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
-        .logo { padding: 10px 0; }
-        .logo img { height: 48px; width: auto; }
+        /* ===== HEADER ===== */
+        /* Default (all non-hero pages): solid dark */
+        .header { background: #080808; border-bottom: 1px solid rgba(255,255,255,.06); position: fixed; top: 33px; left: 0; right: 0; z-index: 100; transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+        .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: transparent; }
+        /* Hero/landing page: transparent → darkens on scroll */
+        body.has-hero .header { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        body.has-hero .header::after { background: transparent; }
+        body.has-hero .header.scrolled { background: rgba(8,8,8,0.94); border-bottom-color: rgba(255,252,238,.07); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: 0 4px 28px rgba(0,0,0,.6); }
+        body.has-hero .header.scrolled::after { background: linear-gradient(90deg, transparent 0%, #FB0208 30%, #f87171 50%, #FB0208 70%, transparent 100%); }
+        .header .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { padding: 8px 0; }
+        .logo img { height: 46px; width: auto; }
 
         /* ===== NAV ===== */
         .nav { display: flex; gap: 0; list-style: none; flex-wrap: wrap; transform: none; visibility: visible; align-items: stretch; }
         .nav > li { display: flex; align-items: stretch; }
-        .nav a { display: flex; align-items: center; padding: 0 13px; color: #9a9a9a; font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0.1px; transition: all 0.18s; border-bottom: 2px solid transparent; position: relative; height: 60px; }
+        .nav a { display: flex; align-items: center; padding: 0 14px; color: rgba(255,255,255,.82); font-size: 13.5px; font-weight: 500; font-family: 'Inter', sans-serif; text-transform: none; letter-spacing: 0.1px; transition: color 0.18s; border-bottom: 2px solid transparent; position: relative; height: 56px; }
         .nav a:hover { color: #FFFFFF; }
-        .nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+        .nav a.active { color: #FFFFFF; border-bottom-color: #FB0208; }
         .nav a.active::after, .nav a:hover::after { content: ''; position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); width: 60%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border-radius: 2px; }
         .nav a.active::after { width: 80%; }
 
-        /* ── Dropdown ── */
-        .nav-dropdown-wrap { position: relative; display: flex; align-items: stretch; }
-        .nav-dropdown-trigger { cursor: pointer; display: flex !important; align-items: center; gap: 5px; }
-        .nav-dropdown-trigger .nav-caret { transition: transform .2s; flex-shrink: 0; opacity: .6; }
-        .nav-dropdown-wrap.open .nav-caret { transform: rotate(180deg); opacity: 1; }
-        .nav-dropdown-wrap.open > .nav-dropdown-trigger { color: #FFFFFF; }
-
-        .nav-dropdown {
-            display: none; position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
-            z-index: 500; min-width: 260px;
+        /* ── Tools sub-bar (second row inside header) ── */
+        #toolsBar {
+            border-top: 1px solid rgba(255,255,255,.07);
+            height: 34px; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: #040404;
         }
-        .nav-dropdown-wrap.open .nav-dropdown { display: block; animation: ddFadeIn .18s ease; }
-        @keyframes ddFadeIn { from{opacity:0;transform:translateX(-50%) translateY(-6px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
-
-        .nav-dropdown-inner {
-            background: #111111; border: 1px solid rgba(255,252,238,.1);
-            border-radius: 14px; padding: 8px; margin-top: 4px;
-            box-shadow: 0 16px 48px rgba(0,0,0,.7), 0 0 0 1px rgba(255,252,238,.04);
+        body.has-hero #toolsBar { background: transparent; }
+        .tools-bar-inner { display: flex; align-items: center; gap: 0; }
+        .tb-item {
+            font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+            color: rgba(255,255,255,.58); padding: 0 16px; white-space: nowrap;
+            text-decoration: none; transition: color .18s, border-color .18s;
+            display: flex; align-items: center; gap: 5px;
+            height: 34px; letter-spacing: 0.7px; text-transform: uppercase;
+            border-bottom: 2px solid transparent; position: relative;
         }
-        .nav-dropdown-item {
-            display: flex !important; align-items: center; gap: 12px; padding: 10px 12px !important;
-            border-radius: 9px; text-decoration: none; transition: background .15s !important;
-            border-bottom: none !important; height: auto !important;
-            color: #9a9a9a !important;
-        }
-        .nav-dropdown-item::after { display: none !important; }
-        .nav-dropdown-item:hover { background: rgba(255,252,238,.05) !important; color: #FFFFFF !important; }
-        .ndi-icon { font-size: 18px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(255,252,238,.05); border-radius: 8px; flex-shrink: 0; }
-        .ndi-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-        .ndi-label { font-size: 13px; font-weight: 600; color: #FFFFFF; font-family: 'Inter', sans-serif; }
-        .ndi-sub { font-size: 11px; color: #6e6e6e; }
-        .ndi-badge { font-size: 9px; font-weight: 700; background: rgba(220,38,38,.12); color: #DC2626; border: 1px solid rgba(220,38,38,.25); padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
-        .ndi-badge-live { font-size: 9px; font-weight: 700; background: rgba(0,209,91,.12); color: #00D15B; border: 1px solid rgba(0,209,91,.3); padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+        .tb-item:hover { color: rgba(255,255,255,.92); }
+        .tb-item.tb-active { color: #FB0208; border-bottom-color: #FB0208; }
+        .tb-sep { width: 1px; height: 12px; background: rgba(255,255,255,.15); flex-shrink: 0; }
 
         /* ===== CONTAINER ===== */
         .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
@@ -318,7 +319,7 @@
                 z-index: 101;
                 transform: translateX(100%);
                 transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
-                padding-top: 70px;
+                padding-top: 92px;
                 box-shadow: -8px 0 40px rgba(0,0,0,0.5);
                 overflow-y: auto;
                 visibility: hidden;
@@ -327,12 +328,9 @@
             .nav > li { display: block; }
             .nav a { height: auto; padding: 16px 24px; font-size: 13px; border-bottom: 1px solid var(--black-border); margin-bottom: 0; }
             .nav a.active::after, .nav a:hover::after { display: none; }
-            .nav-dropdown-wrap { flex-direction: column; }
-            .nav-dropdown { position: static; transform: none; display: none !important; min-width: unset; }
-            .nav-dropdown-wrap.open .nav-dropdown { display: block !important; animation: none; }
-            .nav-dropdown-inner { border-radius: 0; border: none; border-top: 1px solid rgba(255,252,238,.06); background: rgba(255,255,255,.03); box-shadow: none; padding: 4px 0; margin: 0; }
-            .nav-dropdown-item { padding: 12px 28px !important; border-radius: 0; }
-            .nav-dropdown-trigger { padding: 16px 24px; border-bottom: 1px solid var(--black-border); width: 100%; }
+            #toolsBar { overflow-x: auto; justify-content: flex-start; }
+            #toolsBar::-webkit-scrollbar { display: none; }
+            .tools-bar-inner { padding: 0 16px; }
 
             /* Hero */
             .hero { padding: 44px 0 36px; }
@@ -497,77 +495,44 @@
     </div>
     <script>setTimeout(function(){var t=document.getElementById('flash-error');if(t){t.style.transition='opacity .4s';t.style.opacity='0';setTimeout(function(){t.remove()},400);}},5000);</script>
     @endif
+    {{-- Announcement bar --}}
+    <style>
+        #announcementBar{background:#0e0e0e;border-bottom:1px solid rgba(251,2,8,.2);height:36px;display:flex;align-items:center;justify-content:center;gap:16px;position:fixed;top:0;left:0;right:0;z-index:101;}
+        .ann-text{font-family:'Archivo',sans-serif;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:400;letter-spacing:.1px;}
+        .ann-cta{font-family:'Archivo',sans-serif;font-size:11.5px;font-weight:700;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px;transition:border-color .18s,color .18s;}
+        .ann-cta:hover{color:#FB0208;border-color:#FB0208;}
+        .ann-close{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.25);cursor:pointer;font-size:14px;line-height:1;padding:0;transition:color .15s;}
+        .ann-close:hover{color:rgba(255,255,255,.6);}
+    </style>
+    <div id="announcementBar">
+        <span class="ann-text">Start with a 7-day free trial. No credit card required.</span>
+        <a href="{{ route('join') }}" class="ann-cta">Get Started</a>
+        <button onclick="dismissAnnBar()" class="ann-close" aria-label="Close">&times;</button>
+    </div>
+    <script>
+    function dismissAnnBar(){
+        try{localStorage.setItem('annBarDismissed','1');}catch(e){}
+        document.documentElement.classList.add('ann-gone');
+    }
+    </script>
     <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
     <header class="header">
         <div class="wrap">
-            <a href="{{ route('home') }}" class="logo" style="text-decoration:none;display:flex;flex-direction:column;justify-content:center;padding:10px 0;"><div style="font-family:'Barlow Condensed','Inter',sans-serif;font-size:22px;font-weight:900;letter-spacing:.5px;line-height:1;color:#FFFFFF;">HANDICAPPER<span style="color:#DC2626;">911</span></div><div style="font-size:9px;color:#555;letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin-top:2px;">Expert Picks</div></a>
+            <a href="{{ route('home') }}" class="logo" style="text-decoration:none;">
+                <img src="{{ asset('images/Logo.png') }}" alt="Handicapper911" style="height:46px;width:auto;display:block;">
+            </a>
             <ul class="nav" id="mainNav">
                 {{-- Primary: revenue pages --}}
                 <li><a href="{{ route('articles') }}" class="{{ request()->routeIs('article*') || request()->routeIs('articles') ? 'active' : '' }}">Exclusive Articles</a></li>
                 <li><a href="{{ route('picks') }}" class="{{ request()->routeIs('picks') ? 'active' : '' }}">Picks</a></li>
 
-                {{-- Data & Tools dropdown --}}
-                <li class="nav-dropdown-wrap">
-                    <a href="#" class="nav-dropdown-trigger {{ request()->routeIs('tools','odds','consensus','trends') ? 'active' : '' }}"
-                       onclick="toggleDropdown(event)" aria-haspopup="true">
-                        Data &amp; Tools
-                        <svg class="nav-caret" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                    <div class="nav-dropdown" id="toolsDropdown">
-                        <div class="nav-dropdown-inner">
-                            <a href="{{ route('tools') }}" class="nav-dropdown-item">
-                                <span class="ndi-icon">🛠️</span>
-                                <span class="ndi-text">
-                                    <span class="ndi-label">Betting Tools</span>
-                                    <span class="ndi-sub">Calculators &amp; trackers</span>
-                                </span>
-                                <span class="ndi-badge">Soon</span>
-                            </a>
-                            <a href="{{ route('odds') }}" class="nav-dropdown-item">
-                                <span class="ndi-icon">⚡</span>
-                                <span class="ndi-text">
-                                    <span class="ndi-label">Live Odds</span>
-                                    <span class="ndi-sub">Real-time odds comparison</span>
-                                </span>
-                                <span class="ndi-badge-live">Live</span>
-                            </a>
-                            <a href="{{ route('consensus') }}" class="nav-dropdown-item">
-                                <span class="ndi-icon">📊</span>
-                                <span class="ndi-text">
-                                    <span class="ndi-label">Consensus</span>
-                                    <span class="ndi-sub">Public betting splits</span>
-                                </span>
-                                <span class="ndi-badge">Soon</span>
-                            </a>
-                            <a href="{{ route('trends') }}" class="nav-dropdown-item">
-                                <span class="ndi-icon">📈</span>
-                                <span class="ndi-text">
-                                    <span class="ndi-label">Trends</span>
-                                    <span class="ndi-sub">Hot streaks &amp; patterns</span>
-                                </span>
-                                <span class="ndi-badge">Soon</span>
-                            </a>
-                            <a href="{{ route('faq') }}" class="nav-dropdown-item">
-                                <span class="ndi-icon">❓</span>
-                                <span class="ndi-text">
-                                    <span class="ndi-label">FAQ's</span>
-                                    <span class="ndi-sub">Answers to common questions</span>
-                                </span>
-                                <span class="ndi-badge">Soon</span>
-                            </a>
-                        </div>
-                    </div>
-                </li>
-
                 <li><a href="{{ route('join') }}" class="{{ request()->routeIs('join') ? 'active' : '' }}">Packages</a></li>
-                <li class="mobile-only-nav-item"><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact Us</a></li>
+                <li><a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a></li>
+                <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a></li>
             </ul>
 
-            {{-- Right side: secondary + auth --}}
+            {{-- Right side: auth only --}}
             <div class="header-auth" id="headerAuth">
-                <a href="{{ route('about') }}" class="header-login {{ request()->routeIs('about') ? 'active' : '' }}" style="opacity:{{ request()->routeIs('about') ? '1' : '0.6' }};">About</a>
-                <a href="{{ route('contact') }}" class="header-login {{ request()->routeIs('contact') ? 'active' : '' }}" style="opacity:{{ request()->routeIs('contact') ? '1' : '0.6' }};">Contact Us</a>
-                <div style="width:1px;height:18px;background:rgba(255,252,238,.1);"></div>
                 @auth
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('dashboard') }}" class="header-dash-link">{{ Auth::user()->name }}</a>
@@ -576,8 +541,11 @@
                     @endif
                     <button type="button" onclick="doLogout()" class="header-logout-btn">Logout</button>
                 @else
-                    <button onclick="openModal()" class="header-login">Log In</button>
-                    <button onclick="openModal('join')" class="header-signup" style="cursor:pointer;">Join Now</button>
+                    <button onclick="openModal()" class="header-login-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Log In
+                    </button>
+                    <button onclick="openModal('join')" class="header-signup">Subscribe</button>
                 @endauth
             </div>
             <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
@@ -586,62 +554,119 @@
                 <span></span>
             </button>
         </div>
+        {{-- Tools sub-bar (inside header so it always tracks with it) --}}
+        <div id="toolsBar">
+            <div class="tools-bar-inner">
+                <a href="{{ route('odds') }}" class="tb-item {{ request()->routeIs('odds') ? 'tb-active' : '' }}">Live Odds</a>
+                <span class="tb-sep"></span>
+                <a href="{{ route('tools') }}" class="tb-item {{ request()->routeIs('tools') ? 'tb-active' : '' }}">Betting Tools</a>
+                <span class="tb-sep"></span>
+                <a href="{{ route('consensus') }}" class="tb-item {{ request()->routeIs('consensus') ? 'tb-active' : '' }}">Consensus</a>
+                <span class="tb-sep"></span>
+                <a href="{{ route('trends') }}" class="tb-item {{ request()->routeIs('trends') ? 'tb-active' : '' }}">Trends</a>
+                <span class="tb-sep"></span>
+                <a href="{{ route('faq') }}" class="tb-item {{ request()->routeIs('faq') ? 'tb-active' : '' }}">FAQ's</a>
+            </div>
+        </div>
     </header>
 
     @yield('content')
 
-    <footer class="footer">
-        <div class="wrap">
-            <div>
-                <ul class="footer-links">
-                    <li><a href="{{ route('articles') }}">Exclusive Articles</a></li>
-                    <li><a href="{{ route('picks') }}">Picks</a></li>
-                    <li><a href="{{ route('join') }}">Packages</a></li>
-                    <li><a href="{{ route('odds') }}">Live Odds</a></li>
-                    <li><a href="{{ route('consensus') }}">Consensus</a></li>
-                    <li><a href="{{ route('trends') }}">Trends</a></li>
-                    <li><a href="{{ route('about') }}">About Us</a></li>
-                    <li><a href="{{ route('contact') }}">Contact Us</a></li>
-                    <li><a href="{{ route('faq') }}">FAQ's</a></li>
-                </ul>
-                <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
-                    <a href="tel:+16108704799" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">
-                        📞 <span>610-870-4799</span>
+    <footer style="background:#080808;position:relative;overflow:hidden;">
+        {{-- Red accent top line --}}
+        <div style="height:2px;background:linear-gradient(90deg,transparent 0%,#FB0208 30%,#ff6060 50%,#FB0208 70%,transparent 100%);"></div>
+
+
+        <div style="max-width:1280px;margin:0 auto;padding:52px 24px 0;">
+
+            {{-- Main footer grid --}}
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:52px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.06);">
+
+                {{-- Col 1: Brand --}}
+                <div>
+                    <a href="{{ route('home') }}" style="display:inline-block;text-decoration:none;margin-bottom:18px;">
+                        <img src="{{ asset('images/H logo.png') }}" alt="Handicapper911" style="height:42px;width:auto;display:block;">
                     </a>
-                    <a href="mailto:help@handicapper911.com" style="display:flex;align-items:center;gap:6px;color:#6e6e6e;font-size:12px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">
-                        ✉️ <span>help@handicapper911.com</span>
-                    </a>
-                    <span style="display:flex;align-items:center;gap:6px;color:#4a4a4a;font-size:12px;cursor:default;">
-                        💬 <span>WhatsApp · Coming Soon</span>
-                    </span>
-                    <span style="display:flex;align-items:center;gap:6px;color:#4a4a4a;font-size:12px;cursor:default;">
-                        ✈️ <span>Telegram · Coming Soon</span>
-                    </span>
+                    <p style="font-family:'Archivo',sans-serif;font-size:13px;color:#484848;line-height:1.75;margin-bottom:26px;max-width:260px;">
+                        Expert sports picks and analysis from a dedicated team of handicappers and data scientists. Trusted by thousands of bettors across the United States.
+                    </p>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <a href="https://www.facebook.com/handicapper911" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#555;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='#FB0208';this.style.borderColor='#FB0208';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.borderColor='rgba(255,255,255,.08)';this.style.color='#555'">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/handicapper911" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#555;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='#FB0208';this.style.borderColor='#FB0208';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.borderColor='rgba(255,255,255,.08)';this.style.color='#555'">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://twitter.com/handicapper911" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#555;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='#FB0208';this.style.borderColor='#FB0208';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.borderColor='rgba(255,255,255,.08)';this.style.color='#555'">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.737-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/handicapper911" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#555;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='#FB0208';this.style.borderColor='#FB0208';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.borderColor='rgba(255,255,255,.08)';this.style.color='#555'">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="social-icons" style="margin-top:14px;">
-                    <a href="https://www.facebook.com/Inspin.sports" target="_blank" rel="noopener"><img src="{{ asset('images/social-facebook.png') }}" alt="Facebook"></a>
-                    <a href="https://www.instagram.com/inspin.sports/" target="_blank" rel="noopener"><img src="{{ asset('images/social-instagram.png') }}" alt="Instagram"></a>
-                    <a href="https://twitter.com/inspin" target="_blank" rel="noopener"><img src="{{ asset('images/social-twitter.png') }}" alt="X (Twitter)"></a>
-                    <a href="https://www.youtube.com/channel/UCxPUSU7jxt_Ix3sRafRg1WA" target="_blank" rel="noopener"><img src="{{ asset('images/social-youtube.png') }}" alt="YouTube"></a>
-                    <a href="javascript:void(0)" title="TikTok — Coming Soon" style="opacity:.4;cursor:default;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M16.6 5.82c-.93-.93-1.45-2.18-1.45-3.5h-3.2v13.93c0 1.6-1.3 2.9-2.9 2.9a2.9 2.9 0 01-2.9-2.9 2.9 2.9 0 012.9-2.9c.32 0 .63.05.92.14V10.3a6.1 6.1 0 00-.92-.07c-3.36 0-6.08 2.72-6.08 6.08S6.6 22.4 9.96 22.4s6.08-2.72 6.08-6.08V9.1c1.3.93 2.9 1.48 4.6 1.48v-3.2c-1.5 0-2.8-.6-4.04-1.56z"/></svg>
-                    </a>
+
+                {{-- Col 2: Explore --}}
+                <div>
+                    <div style="font-family:'Archivo',sans-serif;font-size:10px;font-weight:800;color:#FB0208;margin-bottom:20px;text-transform:uppercase;letter-spacing:1.2px;">Explore</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:13px;">
+                        <li><a href="{{ route('articles') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Exclusive Articles</a></li>
+                        <li><a href="{{ route('picks') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Picks</a></li>
+                        <li><a href="{{ route('odds') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Live Odds</a></li>
+                        <li><a href="{{ route('consensus') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Consensus</a></li>
+                        <li><a href="{{ route('trends') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Trends</a></li>
+                        <li><a href="{{ route('join') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Packages</a></li>
+                    </ul>
+                </div>
+
+                {{-- Col 3: Company --}}
+                <div>
+                    <div style="font-family:'Archivo',sans-serif;font-size:10px;font-weight:800;color:#FB0208;margin-bottom:20px;text-transform:uppercase;letter-spacing:1.2px;">Company</div>
+                    <ul style="list-style:none;display:flex;flex-direction:column;gap:13px;">
+                        <li><a href="{{ route('about') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">About Us</a></li>
+                        <li><a href="{{ route('contact') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Contact Us</a></li>
+                        <li><a href="{{ route('faq') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">FAQs</a></li>
+                        <li><a href="{{ route('terms') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Terms of Service</a></li>
+                        <li><a href="{{ route('privacy') }}" style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                {{-- Col 4: Contact --}}
+                <div>
+                    <div style="font-family:'Archivo',sans-serif;font-size:10px;font-weight:800;color:#FB0208;margin-bottom:20px;text-transform:uppercase;letter-spacing:1.2px;">Get In Touch</div>
+                    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:24px;">
+                        <div style="display:flex;align-items:flex-start;gap:12px;">
+                            <div style="width:32px;height:32px;border-radius:6px;background:rgba(251,2,8,.1);border:1px solid rgba(251,2,8,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FB0208" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <div style="font-family:'Archivo',sans-serif;font-size:10px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;">Hours</div>
+                                <div style="font-family:'Archivo',sans-serif;font-size:13px;color:#484848;line-height:1.5;">Mon to Sun<br>8:00 AM to 10:00 PM Eastern</div>
+                            </div>
+                        </div>
+                        <a href="tel:+16108704799" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+                            <div style="width:32px;height:32px;border-radius:6px;background:rgba(251,2,8,.1);border:1px solid rgba(251,2,8,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FB0208" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .93h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            </div>
+                            <span style="font-family:'Archivo',sans-serif;font-size:13.5px;color:#4a4a4a;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">610-870-4799</span>
+                        </a>
+                        <a href="mailto:help@handicapper911.com" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+                            <div style="width:32px;height:32px;border-radius:6px;background:rgba(251,2,8,.1);border:1px solid rgba(251,2,8,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FB0208" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <span style="font-family:'Archivo',sans-serif;font-size:13px;color:#4a4a4a;transition:color .18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#4a4a4a'">help@handicapper911.com</span>
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div>
-                <div class="footer-copy">&copy; {{ date('Y') }} Handicapper911.com - All Rights Reserved.</div>
-                <div style="color:#6e6e6e;font-size:11px;margin-top:10px;display:flex;align-items:center;gap:6px;">
-                    🕗 <span>Mon – Sun · 8:00 AM – 10:00 PM Eastern</span>
-                </div>
-                <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;">
-                    <a href="{{ route('terms') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Terms of Service</a>
-                    <a href="{{ route('privacy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Privacy Policy</a>
-                    <a href="{{ route('refund-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Refund Policy</a>
-                    <a href="{{ route('cancellation-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Cancellation Policy</a>
-                    <a href="{{ route('delivery-policy') }}" style="color:#6e6e6e;font-size:11px;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#DC2626'" onmouseout="this.style.color='#6e6e6e'">Delivery Policy</a>
-                </div>
-                <div style="color:#475569;font-size:11px;margin-top:12px;max-width:400px;">
-                    Information contained within this website is for news and entertainment purposes only. Past performance is not a guarantee of future results.
+
+            {{-- Bottom bar --}}
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap;gap:12px;">
+                <span style="font-family:'Archivo',sans-serif;font-size:12px;color:#2e2e2e;">&copy; {{ date('Y') }} Handicapper911.com. All Rights Reserved.</span>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                    <a href="{{ route('refund-policy') }}" style="font-family:'Archivo',sans-serif;font-size:12px;color:#2e2e2e;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#555'" onmouseout="this.style.color='#2e2e2e'">Refund Policy</a>
+                    <a href="{{ route('cancellation-policy') }}" style="font-family:'Archivo',sans-serif;font-size:12px;color:#2e2e2e;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#555'" onmouseout="this.style.color='#2e2e2e'">Cancellation Policy</a>
+                    <a href="{{ route('delivery-policy') }}" style="font-family:'Archivo',sans-serif;font-size:12px;color:#2e2e2e;text-decoration:none;transition:color .18s;" onmouseover="this.style.color='#555'" onmouseout="this.style.color='#2e2e2e'">Delivery Policy</a>
                 </div>
             </div>
         </div>
@@ -651,64 +676,95 @@
     <style>
         #contactBtn {
             position:fixed; bottom:88px; right:24px; z-index:8998;
-            width:44px; height:44px; border-radius:50%;
-            background:#161616; border:1px solid rgba(220,38,38,.3);
+            width:52px; height:52px; border-radius:14px;
+            background:#111; border:1px solid rgba(255,255,255,.1);
             display:flex; align-items:center; justify-content:center;
-            cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s;
-            box-shadow:0 2px 12px rgba(0,0,0,.5);
+            cursor:pointer; transition:transform .2s, box-shadow .2s, border-radius .2s, border-color .2s;
+            box-shadow:0 4px 16px rgba(0,0,0,.4);
         }
-        #contactBtn:hover { transform:scale(1.08); border-color:#DC2626; box-shadow:0 4px 20px rgba(220,38,38,.3); }
+        #contactBtn:hover { transform:translateY(-3px); border-color:rgba(251,2,8,.4); box-shadow:0 8px 24px rgba(0,0,0,.5); border-radius:18px; }
         #contactPanel {
-            position:fixed; bottom:144px; right:24px; z-index:8997;
-            width:240px; background:#1e1e1e;
-            border:1px solid rgba(220,38,38,.15); border-radius:14px;
-            box-shadow:0 16px 48px rgba(0,0,0,.7);
+            position:fixed; bottom:140px; right:24px; z-index:8997;
+            width:248px; background:#0e0e0e;
+            border:1px solid rgba(255,255,255,.07); border-radius:14px;
+            box-shadow:0 24px 56px rgba(0,0,0,.85);
             display:none; flex-direction:column; overflow:hidden;
-            animation:chatSlideIn .22s cubic-bezier(.34,1.56,.64,1);
+            animation:cpSlide .18s ease;
         }
+        @keyframes cpSlide { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
         #contactPanel.open { display:flex; }
-        #contactPanel-header { padding:12px 16px; border-bottom:1px solid rgba(255,252,238,.06); }
+        #contactPanel-header {
+            padding:12px 16px 10px;
+            border-bottom:1px solid rgba(255,255,255,.05);
+            background:#141414;
+        }
         .cp-item {
-            display:flex; align-items:center; gap:10px;
-            padding:11px 16px; text-decoration:none; color:#FFFFFF;
-            font-size:13px; font-weight:500; transition:background .15s;
-            border-bottom:1px solid rgba(255,252,238,.04);
+            display:flex; align-items:center; gap:12px;
+            padding:11px 16px; text-decoration:none; color:rgba(255,255,255,.7);
+            font-family:'Archivo',sans-serif; font-size:13.5px; font-weight:500;
+            transition:background .15s, color .15s;
+            border-bottom:1px solid rgba(255,255,255,.04);
         }
         .cp-item:last-child { border-bottom:none; }
-        .cp-item:hover { background:rgba(220,38,38,.06); color:#DC2626; }
-        .cp-icon { font-size:16px; width:20px; text-align:center; flex-shrink:0; }
+        .cp-item:hover { background:rgba(255,255,255,.04); }
+        .cp-item:hover .cp-ico-wrap { transform:scale(1.06); }
+        .cp-ico-wrap {
+            width:36px; height:36px; border-radius:10px; display:flex;
+            align-items:center; justify-content:center; flex-shrink:0;
+            transition:transform .15s;
+        }
+        .cp-item:hover .cp-ico-wrap { transform:scale(1.08); }
+        .cp-ico-wrap svg { display:block; }
         @media (max-width:520px) {
             #contactBtn { bottom:80px; right:16px; }
-            #contactPanel { right:16px; bottom:136px; width:220px; }
+            #contactPanel { right:16px; bottom:134px; width:228px; }
         }
     </style>
     <button id="contactBtn" onclick="toggleContactPanel()" aria-label="Contact options" title="Contact Us">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .93h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
         </svg>
     </button>
     <div id="contactPanel">
         <div id="contactPanel-header">
-            <div style="font-size:12px;font-weight:700;color:#DC2626;text-transform:uppercase;letter-spacing:.6px;">Contact Us</div>
+            <div style="font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;">Get in Touch</div>
         </div>
         <a href="tel:+16108704799" class="cp-item">
-            <span class="cp-icon">📞</span> 610-870-4799
-        </a>
-        <button onclick="toggleChat();toggleContactPanel();" class="cp-item" style="background:none;border:none;cursor:pointer;width:100%;text-align:left;">
-            <span class="cp-icon">🤖</span> 911 Assistant
-        </button>
-        <span class="cp-item" style="opacity:.45;cursor:default;">
-            <span class="cp-icon">💬</span> WhatsApp · Soon
-        </span>
-        <span class="cp-item" style="opacity:.45;cursor:default;">
-            <span class="cp-icon">✈️</span> Telegram · Soon
-        </span>
-        <a href="{{ route('contact') }}#ticket" class="cp-item">
-            <span class="cp-icon">🎫</span> Send a Ticket
+            <span class="cp-ico-wrap" style="background:rgba(251,2,8,.15);border:1px solid rgba(251,2,8,.25);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FB0208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .93h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </span>
+            <div>
+                <div style="font-size:13.5px;color:rgba(255,255,255,.85);font-weight:600;">Call Us</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.3);margin-top:1px;">610-870-4799</div>
+            </div>
         </a>
         <a href="mailto:help@handicapper911.com" class="cp-item">
-            <span class="cp-icon">✉️</span> Email Support
+            <span class="cp-ico-wrap" style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.22);">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            </span>
+            <div>
+                <div style="font-size:13.5px;color:rgba(255,255,255,.85);font-weight:600;">Send Email</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.3);margin-top:1px;">help@handicapper911.com</div>
+            </div>
         </a>
+        <span class="cp-item" style="cursor:default;">
+            <span class="cp-ico-wrap" style="background:rgba(34,158,217,.1);border:1px solid rgba(34,158,217,.18);opacity:.45;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg>
+            </span>
+            <div style="opacity:.45;">
+                <div style="font-size:13.5px;color:rgba(255,255,255,.85);font-weight:600;">Telegram</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.3);margin-top:1px;">Coming soon</div>
+            </div>
+        </span>
+        <span class="cp-item" style="cursor:default;">
+            <span class="cp-ico-wrap" style="background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.18);opacity:.45;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </span>
+            <div style="opacity:.45;">
+                <div style="font-size:13.5px;color:rgba(255,255,255,.85);font-weight:600;">WhatsApp</div>
+                <div style="font-size:10.5px;color:rgba(255,255,255,.3);margin-top:1px;">Coming soon</div>
+            </div>
+        </span>
     </div>
     <script>
     var contactPanelOpen = false;
@@ -820,21 +876,6 @@
     </div>
 
     <script>
-        // Data & Tools dropdown
-        function toggleDropdown(e) {
-            e.preventDefault();
-            var wrap = e.currentTarget.closest('.nav-dropdown-wrap');
-            var isOpen = wrap.classList.contains('open');
-            // Close all other dropdowns
-            document.querySelectorAll('.nav-dropdown-wrap.open').forEach(function(el) { el.classList.remove('open'); });
-            if (!isOpen) wrap.classList.add('open');
-        }
-        // Close dropdown when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.nav-dropdown-wrap')) {
-                document.querySelectorAll('.nav-dropdown-wrap.open').forEach(function(el) { el.classList.remove('open'); });
-            }
-        });
 
         function resendVerification(email) {
             var btn = document.getElementById('resendVerifyBtn');
@@ -899,6 +940,26 @@
         window.addEventListener('resize', function() {
             if (window.innerWidth > 768) closeNav();
         });
+
+        // Header: transparent → dark on scroll; hides announcement bar on scroll
+        (function() {
+            var hdr = document.querySelector('.header');
+            var ann = document.getElementById('announcementBar');
+            function onScroll() {
+                var annH = ann && ann.style.display !== 'none' ? ann.offsetHeight : 0;
+                if (window.scrollY > 40) {
+                    hdr.classList.add('scrolled');
+                    if (ann) { ann.style.transform = 'translateY(-100%)'; ann.style.transition = 'transform .3s'; }
+                    hdr.style.top = '0';
+                } else {
+                    hdr.classList.remove('scrolled');
+                    if (ann) { ann.style.transform = ''; }
+                    hdr.style.top = (ann && ann.style.display !== 'none' ? ann.offsetHeight : 0) + 'px';
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
 
         // Modal functions
         function openModal(tab) {
@@ -1053,134 +1114,44 @@
     </script>
     @stack('scripts')
 
-    {{-- ═══ CONTACT US FLOATING BUTTON ═══ --}}
-    <style>
-        #contactBtn {
-            position:fixed; bottom:88px; right:24px; z-index:8990;
-            width:50px; height:50px; border-radius:50%;
-            background:#222222; border:1.5px solid rgba(255,252,238,.35);
-            cursor:pointer; display:flex; align-items:center; justify-content:center;
-            box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 0 1px rgba(255,252,238,.08);
-            transition:border-color .2s, box-shadow .2s, background .2s;
-        }
-        #contactBtn:hover { background:#3a3a3a; border-color:rgba(220,38,38,.6); box-shadow:0 4px 20px rgba(220,38,38,.2); }
-        #contactMenu {
-            position:fixed; bottom:148px; right:24px; z-index:8989;
-            display:flex; flex-direction:column; gap:10px; align-items:flex-end;
-            pointer-events:none; opacity:0;
-            transform:translateY(10px);
-            transition:opacity .22s, transform .22s;
-        }
-        #contactMenu.open { opacity:1; transform:translateY(0); pointer-events:all; }
-        .contact-item {
-            display:flex; align-items:center; gap:10px; cursor:pointer;
-        }
-        .contact-label {
-            background:#111111; border:1px solid rgba(255,252,238,.1);
-            color:#FFFFFF; font-size:12px; font-weight:600;
-            padding:6px 12px; border-radius:8px; white-space:nowrap;
-            box-shadow:0 2px 10px rgba(0,0,0,.3);
-        }
-        .contact-icon {
-            width:44px; height:44px; border-radius:50%; flex-shrink:0;
-            display:flex; align-items:center; justify-content:center;
-            font-size:18px; box-shadow:0 2px 10px rgba(0,0,0,.3);
-            text-decoration:none; transition:transform .15s;
-        }
-        .contact-icon:hover { transform:scale(1.1); }
-    </style>
 
-    {{-- Contact Menu Items --}}
-    <div id="contactMenu">
-        <div class="contact-item">
-            <span class="contact-label">Call Us</span>
-            <a href="tel:#" class="contact-icon" style="background:#222222;border:1px solid rgba(255,252,238,.12);" title="Call">
-                📞
-            </a>
-        </div>
-        <div class="contact-item">
-            <span class="contact-label">Send Email</span>
-            <a href="mailto:#" class="contact-icon" style="background:#EA4335;" title="Email">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4Z" fill="white" fill-opacity="0.2" stroke="white" stroke-width="1.5"/>
-                    <path d="M22 6L12 13L2 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
-        </div>
-        <div class="contact-item">
-            <span class="contact-label">Telegram</span>
-            <a href="https://t.me/#" target="_blank" rel="noopener" class="contact-icon" style="background:#229ED9;" title="Telegram">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.012 9.475c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.462c.537-.194 1.006.131.875.747z"/></svg>
-            </a>
-        </div>
-        <div class="contact-item">
-            <span class="contact-label">WhatsApp</span>
-            <a href="https://wa.me/#" target="_blank" rel="noopener" class="contact-icon" style="background:#25D366;" title="WhatsApp">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            </a>
-        </div>
-    </div>
-
-    {{-- Contact Toggle Button --}}
-    <button id="contactBtn" onclick="toggleContact()" title="Contact Us">
-        <svg width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2" viewBox="0 0 24 24" id="contactIcon"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-    </button>
-
-    <script>
-    var contactOpen = false;
-    function toggleContact() {
-        contactOpen = !contactOpen;
-        document.getElementById('contactMenu').classList.toggle('open', contactOpen);
-        var icon = document.getElementById('contactIcon');
-        icon.style.stroke = contactOpen ? '#DC2626' : '#FFFFFF';
-    }
-    // Close contact menu if chat opens
-    var origToggleChat = typeof toggleChat === 'function' ? toggleChat : null;
-    </script>
-
-    {{-- ═══ INSPIN AI CHAT WIDGET ═══ --}}
+    {{-- ═══ H911 AI CHAT WIDGET ═══ --}}
     <style>
         #chatBtn {
             position:fixed; bottom:24px; right:24px; z-index:9000;
-            width:54px; height:54px; border-radius:50%;
-            background:linear-gradient(135deg,#DC2626,#b91c1c);
+            width:52px; height:52px; border-radius:14px;
+            background:#FB0208;
             border:none; cursor:pointer;
-            box-shadow:0 4px 20px rgba(220,38,38,.45), 0 0 0 0 rgba(220,38,38,.4);
+            box-shadow:0 6px 24px rgba(251,2,8,.35);
             display:flex; align-items:center; justify-content:center;
-            transition:transform .2s, box-shadow .2s;
-            animation:chatPulse 2.5s infinite;
+            transition:transform .2s, box-shadow .2s, border-radius .2s;
         }
-        #chatBtn:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(220,38,38,.6); animation:none; }
-        @keyframes chatPulse {
-            0%,100% { box-shadow:0 4px 20px rgba(220,38,38,.45),0 0 0 0 rgba(220,38,38,.35); }
-            50%      { box-shadow:0 4px 20px rgba(220,38,38,.45),0 0 0 10px rgba(220,38,38,0); }
-        }
+        #chatBtn:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(251,2,8,.5); border-radius:18px; }
         #chatBadge {
-            position:absolute; top:-4px; right:-4px;
+            position:absolute; top:-5px; right:-5px;
             width:18px; height:18px; border-radius:50%;
-            background:#ef4444; color:#fff; font-size:10px; font-weight:700;
+            background:#fff; color:#FB0208; font-size:10px; font-weight:800;
             display:flex; align-items:center; justify-content:center;
-            border:2px solid #0a0a0a;
+            border:2px solid #FB0208;
         }
         #chatPanel {
             position:fixed; bottom:88px; right:24px; z-index:8999;
-            width:340px; max-height:520px;
-            background:#111111; border:1px solid rgba(220,38,38,.2);
-            border-radius:16px; overflow:hidden;
-            box-shadow:0 20px 60px rgba(0,0,0,.7), 0 0 40px rgba(220,38,38,.06);
+            width:336px; max-height:520px;
+            background:#0d0d0d; border:1px solid rgba(255,255,255,.08);
+            border-radius:14px; overflow:hidden;
+            box-shadow:0 24px 64px rgba(0,0,0,.85);
             display:none; flex-direction:column;
-            animation:chatSlideIn .22s cubic-bezier(.34,1.56,.64,1);
+            animation:chatSlideIn .2s ease;
         }
         #chatPanel.open { display:flex; }
-        @keyframes chatSlideIn { from{opacity:0;transform:translateY(16px) scale(.96)} to{opacity:1;transform:none} }
+        @keyframes chatSlideIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
         #chatHeader {
-            background:linear-gradient(135deg,#1e1e1e,#252525);
-            border-bottom:1px solid rgba(220,38,38,.15);
-            padding:14px 16px; display:flex; align-items:center; gap:10px; flex-shrink:0;
+            background:#8B0000;
+            padding:13px 14px; display:flex; align-items:center; gap:10px; flex-shrink:0;
         }
         #chatAvatar {
-            width:36px; height:36px; border-radius:50%;
-            background:#000; overflow:hidden;
+            width:36px; height:36px; border-radius:8px;
+            background:rgba(255,255,255,.12); overflow:hidden; border:1px solid rgba(255,255,255,.18);
             display:flex; align-items:center; justify-content:center; flex-shrink:0;
         }
         #chatMessages {
@@ -1198,12 +1169,12 @@
             white-space:pre-wrap;
         }
         .chat-bubble.bot {
-            background:#252525; color:#c0c0c0; border:1px solid rgba(255,252,238,.06);
-            border-bottom-left-radius:4px;
+            background:#181818; color:#b0b0b0; border:1px solid rgba(255,255,255,.07);
+            border-bottom-left-radius:3px;
         }
         .chat-bubble.user {
-            background:linear-gradient(135deg,#DC2626,#b91c1c);
-            color:#0a0a0a; font-weight:600; border-bottom-right-radius:4px;
+            background:#FB0208;
+            color:#fff; font-weight:600; border-bottom-right-radius:3px;
         }
         .chat-time { font-size:10px; color:#4a4a4a; margin-top:2px; text-align:center; }
         #chatTyping { display:none; align-items:center; gap:6px; padding:0 4px; }
@@ -1212,17 +1183,17 @@
         #chatTyping span:nth-child(3) { animation-delay:.4s; }
         @keyframes typingDot { 0%,80%,100%{opacity:.4;transform:scale(1)} 40%{opacity:1;transform:scale(1.2)} }
         #chatInputArea {
-            border-top:1px solid rgba(255,252,238,.08);
-            padding:12px; display:flex; gap:8px; align-items:center; flex-shrink:0;
-            background:#0a0a0a;
+            border-top:1px solid rgba(255,255,255,.06);
+            padding:10px 12px; display:flex; gap:8px; align-items:center; flex-shrink:0;
+            background:#0d0d0d;
         }
         #chatInput {
-            flex:1; background:#161616; border:1px solid rgba(255,252,238,.1);
-            border-radius:50px; padding:9px 16px; color:#FFFFFF; font-size:13px;
-            font-family:'Inter',sans-serif; outline:none; transition:border-color .2s;
+            flex:1; background:#161616; border:1px solid rgba(255,255,255,.08);
+            border-radius:8px; padding:9px 14px; color:#FFFFFF; font-size:13px;
+            font-family:'Archivo',sans-serif; outline:none; transition:border-color .2s;
         }
-        #chatInput::placeholder { color:#4a4a4a; }
-        #chatInput:focus { border-color:rgba(220,38,38,.4); }
+        #chatInput::placeholder { color:#3a3a3a; }
+        #chatInput:focus { border-color:rgba(251,2,8,.35); }
         #chatSend {
             width:36px; height:36px; border-radius:50%; border:none; cursor:pointer;
             background:linear-gradient(135deg,#DC2626,#b91c1c); display:flex;
@@ -1234,9 +1205,9 @@
     </style>
 
     {{-- Chat Button --}}
-    <button id="chatBtn" onclick="toggleChat()" aria-label="Open AI Support Chat">
+    <button id="chatBtn" onclick="toggleChat()" aria-label="Open Support Chat">
         <span id="chatBadge">1</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
         </svg>
     </button>
@@ -1245,27 +1216,27 @@
     <div id="chatPanel">
         <div id="chatHeader">
             <div id="chatAvatar">
-                <img src="{{ asset('images/chat-bot.png') }}" alt="INSPIN Assistant" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+                <img src="{{ asset('images/chat-bot.png') }}" alt="H911 Support" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
             </div>
             <div style="flex:1;">
-                <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;font-family:'Barlow Condensed',sans-serif;">INSPIN Assistant</div>
-                <div style="font-size:10px;color:#00D15B;display:flex;align-items:center;gap:4px;">
-                    <span style="width:6px;height:6px;border-radius:50%;background:#00D15B;display:inline-block;"></span> Online · Replies instantly
+                <div style="font-size:13px;font-weight:700;color:#fff;font-family:'Archivo',sans-serif;letter-spacing:.2px;">H911 Support</div>
+                <div style="font-size:10px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:4px;margin-top:1px;">
+                    <span style="width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;display:inline-block;"></span> Online now
                 </div>
             </div>
-            <button onclick="toggleChat()" style="background:rgba(255,252,238,.06);border:none;cursor:pointer;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6e6e6e;font-size:16px;transition:background .15s;" onmouseover="this.style.background='rgba(255,252,238,.12)'" onmouseout="this.style.background='rgba(255,252,238,.06)'">&times;</button>
+            <button onclick="toggleChat()" style="background:rgba(0,0,0,.2);border:none;cursor:pointer;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:15px;transition:background .15s;margin-left:auto;" onmouseover="this.style.background='rgba(0,0,0,.35)'" onmouseout="this.style.background='rgba(0,0,0,.2)'">&times;</button>
         </div>
 
         <div id="chatMessages">
             <div class="chat-msg">
-                <img src="{{ asset('images/chat-bot.png') }}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#000;">
+                <img src="{{ asset('images/chat-bot.png') }}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;">
                 <div>
-                    <div class="chat-bubble bot">👋 Hi! I'm the INSPIN Assistant. I can help you with picks, packages, how the site works, or anything else about INSPIN. What can I help you with?</div>
+                    <div class="chat-bubble bot">👋 Hey! I'm the H911 Support assistant. Ask me anything about picks, packages, how the site works, or your account. Happy to help!</div>
                     <div class="chat-time">Just now</div>
                 </div>
             </div>
             <div id="chatTyping" class="chat-msg">
-                <img src="{{ asset('images/chat-bot.png') }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#000;">
+                <img src="{{ asset('images/H logo.png') }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#1a0000;padding:3px;">
                 <div class="chat-bubble bot" style="padding:12px 16px;">
                     <span></span><span></span><span></span>
                 </div>
@@ -1273,7 +1244,7 @@
         </div>
 
         <div id="chatInputArea">
-            <input id="chatInput" type="text" placeholder="Ask me anything about INSPIN…" maxlength="400" onkeydown="if(event.key==='Enter')sendChat()">
+            <input id="chatInput" type="text" placeholder="Ask about picks, packages, your account..." maxlength="400" onkeydown="if(event.key==='Enter')sendChat()">
             <button id="chatSend" onclick="sendChat()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
@@ -1283,7 +1254,7 @@
     <script>
     var chatOpen = false;
     var chatHistory = [];
-    var botAvatarHtml = '<img src="{{ asset("images/chat-bot.png") }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#000;">';
+    var botAvatarHtml = '<img src="{{ asset("images/chat-bot.png") }}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;">';
 
     function toggleChat() {
         chatOpen = !chatOpen;
